@@ -331,7 +331,11 @@
     BUCKETS.forEach(function (b) {
       var n = visible.filter(function (v) { return v.bucket === b.key; }).length;
       var t = chipsEl.querySelector('[data-c="' + b.key + '"]');
-      if (t) t.textContent = n;
+      if (t) {
+        t.textContent = n;
+        var host = t.parentNode;
+        if (host) host.setAttribute('aria-label', b.label + ' ' + n + '\uacf3');
+      }
     });
     // hood badges
     HOODS.forEach(function (h) {

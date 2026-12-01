@@ -90,7 +90,7 @@ img{display:block}
 
 /* ---------- stage / map ---------- */
 .stage{position:relative;flex:1 1 auto;display:flex;min-height:0}
-.mapwrap{position:relative;flex:1 1 auto;min-width:0;overflow:hidden;background:#F8EEDA}
+.mapwrap{position:relative;flex:1 1 auto;min-width:0;overflow:hidden;background:transparent}
 #map{display:block;width:100%;height:100%;touch-action:manipulation}
 
 /* svg map bits */
@@ -383,7 +383,7 @@ row1{display:block}
           <radialGradient id="gPaper" cx="46%" cy="32%" r="76%">
             <stop offset="0" stop-color="#FDF8EB"/>
             <stop offset="0.55" stop-color="#F9F0DC"/>
-            <stop offset="1" stop-color="#F3E6CC"/>
+            <stop offset="1" stop-color="#F7EDDA"/>
           </radialGradient>
           <linearGradient id="gRiver" x1="0" y1="0" x2="1" y2="0.4">
             <stop offset="0" stop-color="#C6DFE7"/>
@@ -691,9 +691,9 @@ row1{display:block}
     <div class="c-row1">
       <div class="tabs" id="tabs" role="tablist" aria-label="맛집 술집">
         <span class="pill" id="tabPill" aria-hidden="true"></span>
-        <button type="button" data-type="all" role="tab" aria-selected="true">전체 <em>20</em></button>
-        <button type="button" data-type="맛집" role="tab" aria-selected="false">맛집 <em>12</em></button>
-        <button type="button" data-type="술집" role="tab" aria-selected="false">술집 <em>8</em></button>
+        <button type="button" data-type="all" role="tab" aria-selected="true" aria-label="전체 20곳">전체 <em>20</em></button>
+        <button type="button" data-type="맛집" role="tab" aria-selected="false" aria-label="맛집 12곳">맛집 <em>12</em></button>
+        <button type="button" data-type="술집" role="tab" aria-selected="false" aria-label="술집 8곳">술집 <em>8</em></button>
       </div>
       <button type="button" class="sound" id="soundBtn" data-on="false" aria-pressed="false"></button>
     </div>
@@ -1042,7 +1042,11 @@ row1{display:block}
     BUCKETS.forEach(function (b) {
       var n = visible.filter(function (v) { return v.bucket === b.key; }).length;
       var t = chipsEl.querySelector('[data-c="' + b.key + '"]');
-      if (t) t.textContent = n;
+      if (t) {
+        t.textContent = n;
+        var host = t.parentNode;
+        if (host) host.setAttribute('aria-label', b.label + ' ' + n + '\uacf3');
+      }
     });
     // hood badges
     HOODS.forEach(function (h) {
