@@ -24,7 +24,7 @@
   var sidebarEmpty = document.getElementById('sidebarEmpty');
   var backBtn = document.getElementById('backBtn');
 
-  var state = { hood: null, type: 'all', bucket: null, count: 20 };
+  var state = { hood: null, type: 'all', bucket: null, count: VENUES.length };
   var view = { x: 0, y: 0, w: 1000, h: 1400 };
   var animId = 0;
   var lastFocus = null;
@@ -70,7 +70,7 @@
     g.appendChild(svgEl('circle', { 'class': 'pin-dot', r: 11.5, fill: v.color }));
     g.appendChild(svgEl('path', { 'class': 'pin-glyph', d: v.type === '맛집' ? BOWL : MUG }));
     var label = svgEl('text', { 'class': 'pin-label', x: 0, y: 36 });
-    label.textContent = v.short;
+    label.textContent = v.pin || v.short;
     g.appendChild(label);
     v._label = label;
     pinsLayer.appendChild(g);
@@ -133,7 +133,7 @@
       pinEls[v.id].setAttribute('transform', 'translate(' + v.x + ' ' + v.y + ')' + t);
     }
   }
-  function targetPinR(r) { return r.w < CANVAS.w * 0.92 ? 9.2 : 6; }
+  function targetPinR(r) { return r.w < CANVAS.w * 0.92 ? 9.2 : 5.4; }
 
   function animateView(to, ms, done) {
     if (animId) cancelAnimationFrame(animId);
@@ -167,39 +167,57 @@
   }
 
   function labelWidth(txt) { return txt.length * 20.5 + 10; }
+  function rectOverlap(a, b) {
+    var ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+    var oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+    return (ox > 0 && oy > 0) ? ox * oy : 0;
+  }
 
   function layoutLabels(rect) {
     var hood = state.hood ? hoodById[state.hood] : null;
     if (!hood) return;
-    var k = targetPinR(rect) / (11.5 * unitScale(rect));
+    var m = mapSize();
+    var s = unitScale(rect);
+    var k = targetPinR(rect) / (11.5 * s);
+    var f = k * s;                       // screen px per pin-local unit
     var items = VENUES.filter(function (v) { return v.hoodId === state.hood; }).map(function (v) {
-      return { v: v, x: v.x, y: v.y, w: labelWidth(v.short) * k, box: null, k: k };
+      return {
+        v: v,
+        sx: (v.x - rect.x) * s,
+        sy: (v.y - rect.y) * s,
+        w: labelWidth(v.pin || v.short) * f
+      };
     });
+    // even pins put the name under the dot, odd pins above: neighbours stop stacking
+    var BELOW = [30, -26, 60, -56, 90, -86, 0];
+    var ABOVE = [-26, 30, -56, 60, -86, 90, 0];
     var placed = [];
-    var dys = [40, -24, 66, -50, 92];
-    var kk = k;
-    items.sort(function (a, b) { return (a.x - b.x) || (a.y - b.y); });
-    items.forEach(function (it) {
-      var chosen = dys[0];
-      for (var i = 0; i < dys.length; i++) {
-        var dy = dys[i];
-        var cx = Math.min(Math.max(it.x, rect.x + 8 + it.w / 2), rect.x + rect.w - 8 - it.w / 2);
-        var box = { x: cx - it.w / 2, y: it.y + dy - 16, w: it.w, h: 22 };
-        var hit = placed.some(function (p) {
-          return !(box.x + box.w + 6 < p.x || box.x > p.x + p.w + 6 || box.y + box.h + 4 < p.y || box.y > p.y + p.h + 4);
-        });
-        if (!hit) { chosen = dy; it.box = box; it.cx = cx; break; }
+    var dots = items.map(function (it) { return { x: it.sx - 11, y: it.sy - 11, w: 22, h: 22 }; });
+    items.sort(function (a, b) { return (a.sx - b.sx) || (a.sy - b.sy); });
+    items.forEach(function (it, idx) {
+      // pins near the top edge get their name below, near the bottom edge above
+      var ny = (it.v.y - hood.cy) / hood.ry;
+      var order = ny < -0.34 ? BELOW : (ny > 0.34 ? ABOVE : ((idx % 2) ? ABOVE : BELOW));
+      var best = null;
+      for (var i = 0; i < order.length; i++) {
+        var dy = order[i];
+        var cx = Math.min(Math.max(it.sx, 8 + it.w / 2), m.w - 8 - it.w / 2);
+        var box = { x: cx - it.w / 2 - 2, y: it.sy + dy - 18, w: it.w + 4, h: 24 };
+        if (box.y < 2 || box.y + box.h > m.h - 2) continue;
+        var ov = 0;
+        for (var j = 0; j < placed.length; j++) ov += rectOverlap(box, placed[j]);
+        for (var d = 0; d < dots.length; d++) ov += rectOverlap(box, dots[d]);
+        if (!ov) { best = { dy: dy, cx: cx }; break; }
+        if (!best || ov < best.ov) best = { dy: dy, cx: cx, ov: ov };
       }
-      if (!it.box) {
-        var cx2 = Math.min(Math.max(it.x, rect.x + 8 + it.w / 2), rect.x + rect.w - 8 - it.w / 2);
-        it.cx = cx2;
-        it.box = { x: cx2 - it.w / 2, y: it.y + chosen - 16, w: it.w, h: 22 };
+      if (!best) {
+        var cx0 = Math.min(Math.max(it.sx, 8 + it.w / 2), m.w - 8 - it.w / 2);
+        best = { dy: order[0], cx: cx0 };
       }
-      placed.push(it.box);
+      placed.push({ x: best.cx - it.w / 2 - 2, y: it.sy + best.dy - 18, w: it.w + 4, h: 24 });
       var lbl = it.v._label;
-      var ty = Math.min(Math.max(it.box.y + 16 * kk, rect.y + 26 * kk), rect.y + rect.h - 12 * kk);
-      lbl.setAttribute('x', (it.cx - it.v.x) / kk);
-      lbl.setAttribute('y', (ty - it.v.y) / kk);
+      lbl.setAttribute('x', (best.cx - it.sx) / f);
+      lbl.setAttribute('y', best.dy / f);
     });
   }
 
@@ -354,7 +372,8 @@
   /* ---------- strip ---------- */
   function buildStrip() {
     if (!state.hood) { stripEl.innerHTML = ''; return; }
-    var items = VENUES.filter(function (v) { return v.hoodId === state.hood && matches(v); });
+    var items = VENUES.filter(function (v) { return v.hoodId === state.hood && matches(v); })
+      .slice().sort(function (a, b) { return a.rank - b.rank; });
     if (!items.length) {
       stripEl.innerHTML = '<div style="padding:10px 6px;font-size:11.5px;color:#7C6552;' +
         'background:rgba(255,251,240,.92);border-radius:12px;border:1px solid #E0CDAE">' +
@@ -363,7 +382,8 @@
     }
     stripEl.innerHTML = items.map(function (v) {
       return '<button class="mini" data-id="' + v.id + '">' +
-        '<img src="' + v.thumb + '" alt="" loading="lazy">' +
+        '<span class="mini-media"><img src="' + v.thumb + '" alt="" loading="lazy">' +
+        '<span class="' + rankClass(v) + '">' + v.rank + '위</span></span>' +
         '<span class="mini-t"><span class="mini-n">' + esc(v.short) + '</span>' +
         '<span class="mini-c"><i style="background:' + v.color + '"></i>' + esc(v.bucketLabel) + '</span></span></button>';
     }).join('');
@@ -374,13 +394,16 @@
   });
 
   /* ---------- sidebar ---------- */
+  function rankClass(v) { return 'rank-badge r' + (v.rank <= 3 ? v.rank : 'n'); }
+
   function buildSidebar() {
     var worn = false;
     var html = VENUES.map(function (v) {
       var on = matches(v);
       if (!on) worn = true;
       return '<button class="row' + (on ? '' : ' dim') + '" data-id="' + v.id + '">' +
-        '<img src="' + v.thumb + '" alt="" loading="lazy">' +
+        '<span class="row-media"><img src="' + v.thumb + '" alt="" loading="lazy">' +
+        '<span class="' + rankClass(v) + ' sm">' + v.rank + '위</span></span>' +
         '<span class="row-t"><span class="row-n">' + esc(v.name) + '</span>' +
         '<span class="row-m"><i style="width:7px;height:7px;border-radius:50%;background:' + v.color + '"></i>' +
         esc(v.hood) + ' · ' + esc(v.bucketLabel) + (v.ratingValue ? ' · ★ ' + v.ratingValue.toFixed(2) : '') +
@@ -419,6 +442,7 @@
     facts += '<div class="fact"><span class="k">영업시간</span><span class="v">' + esc(v.hours) + '</span></div>';
     facts += '<div class="fact"><span class="k">휴무</span><span class="v">' + esc(v.closed || '없음') + '</span></div>';
     facts += '<div class="fact"><span class="k">가격대</span><span class="v">' + esc(v.price) + '</span></div>';
+    facts += '<div class="fact"><span class="k">동네 순위</span><span class="v"><b class="rank-num">' + v.rank + '위</b> / ' + v.rankTotal + '곳 <small>네이버 별점·리뷰 기준</small></span></div>';
     facts += '<div class="fact"><span class="k">평점</span><span class="v">' + ratingHTML(v) + '</span></div>';
     facts += '<div class="fact"><span class="k">주소</span><span class="v">' + esc(v.addr) +
       (v.addrJib ? '<small>' + esc(v.addrJib) + '</small>' : '') + '</span></div>';
@@ -439,8 +463,8 @@
           '<h2 class="card-name">' + esc(v.name) + '</h2>' +
           '<span class="type-badge ' + (v.type === '맛집' ? 'matjip' : 'suljip') + '">' + esc(v.type) + '</span>' +
         '</div>' +
-        '<p class="card-sub"><span class="hoodname">' + esc(v.hood) + '</span>' +
-          '<span>·</span><span class="cat"><i style="background:' + v.color + '"></i>' +
+        '<p class="card-sub"><span class="' + rankClass(v) + ' lg">' + esc(v.hood) + ' ' + v.rank + '위</span>' +
+          '<span class="cat"><i style="background:' + v.color + '"></i>' +
           esc(v.bucketLabel) + '</span><span>·</span><span>' + esc(v.subShort) + '</span></p>' +
         '<p class="card-desc">' + esc(v.desc) + '</p>' +
         '<div class="menu"><p class="menu-title">대표 메뉴</p><ul style="margin:0;padding:0;list-style:none">' + menus + '</ul></div>' +
@@ -632,6 +656,15 @@
 
   /* ---------- boot ---------- */
   function boot() {
+    var nAll = VENUES.length;
+    var nMat = VENUES.filter(function (v) { return v.type === '맛집'; }).length;
+    var nums = { all: nAll, '맛집': nMat, '술집': nAll - nMat };
+    Array.prototype.forEach.call(tabsEl.querySelectorAll('button'), function (b) {
+      var n = nums[b.dataset.type];
+      var em = b.querySelector('em');
+      if (em) em.textContent = n;
+      b.setAttribute('aria-label', (b.dataset.type === 'all' ? '전체' : b.dataset.type) + ' ' + n + '곳');
+    });
     var r = overviewRect();
     view = r;
     applyView(r);

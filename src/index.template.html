@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF1DF">
 <title>대전 유성구 맛집·술집 지도 · 봉명동 관평동 죽동 궁동</title>
-<meta name="description" content="대전 유성구 봉명동·관평동·죽동·궁동의 검증된 맛집 12곳, 술집 8곳을 한 장의 그림 지도에서. 메뉴·가격·영업시간·지도 링크까지.">
+<meta name="description" content="대전 유성구 봉명동·관평동·죽동·궁동의 검증된 맛집 __MATJIP__곳, 술집 __SULJIP__곳을 한 장의 그림 지도에서. 동네별 네이버 별점·리뷰 순위와 메뉴·가격·영업시간·지도 링크까지.">
 <meta property="og:title" content="대전 유성구 맛집·술집 지도">
-<meta property="og:description" content="봉명동·관평동·죽동·궁동 맛집 12 · 술집 8곳을 그림 지도에서 한눈에.">
+<meta property="og:description" content="봉명동·관평동·죽동·궁동 맛집 __MATJIP__ · 술집 __SULJIP__곳을 그림 지도에서 한눈에.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23D9663F'/%3E%3Cpath d='M50 24c-11 0-19 8-19 18 0 13 19 30 19 30s19-17 19-30c0-10-8-18-19-18zm0 25a7 7 0 110-14 7 7 0 010 14z' fill='%23FFFBF0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,7 @@ __CSS__
     </button>
     <div class="hdr-txt">
       <h1>대전 유성구 맛집·술집 지도</h1>
-      <p id="hdrSub">봉명동 · 관평동 · 죽동 · 궁동 · <b id="hdrCount">20</b>곳</p>
+      <p id="hdrSub">봉명동 · 관평동 · 죽동 · 궁동 · <b id="hdrCount">__TOTAL__</b>곳</p>
     </div>
     <button class="icon-btn" id="shareBtn" type="button" aria-label="지도 링크 복사">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>
@@ -221,7 +221,7 @@ __DEFS__
             <text y="-2" text-anchor="middle" font-family="Jua, sans-serif" font-size="25" fill="#FFF3E4">유성</text>
             <text y="22" text-anchor="middle" font-family="Jua, sans-serif" font-size="12" fill="#FFF3E4" opacity="0.92" letter-spacing="1.5">맛집지도</text>
           </g>
-          <text x="102" y="176" text-anchor="middle" font-family="Jua, sans-serif" font-size="16" fill="#A08B76" letter-spacing="1">스무 곳의 한 끼</text>
+          <text x="102" y="176" text-anchor="middle" font-family="Jua, sans-serif" font-size="16" fill="#A08B76" letter-spacing="1">마흔 곳의 한 끼</text>
 
           <!-- scale bar -->
           <g transform="translate(48 214)" stroke="#B49A78" stroke-width="2" fill="none">
@@ -248,7 +248,7 @@ __HOODS__
     <aside class="sidebar" aria-label="가게 목록">
       <div class="sidebar-hd">
         <h2>가게 목록</h2>
-        <span>누르면 지도에 표시돼요</span>
+        <span>동네 인기순 · 누르면 지도에 표시</span>
       </div>
       <div class="sidebar-list" id="sidebarList"></div>
       <div class="sidebar-empty" id="sidebarEmpty" style="display:none">조건에 맞는 곳이 없어요</div>
@@ -259,9 +259,9 @@ __HOODS__
     <div class="c-row1">
       <div class="tabs" id="tabs" role="tablist" aria-label="맛집 술집">
         <span class="pill" id="tabPill" aria-hidden="true"></span>
-        <button type="button" data-type="all" role="tab" aria-selected="true" aria-label="전체 20곳">전체 <em>20</em></button>
-        <button type="button" data-type="맛집" role="tab" aria-selected="false" aria-label="맛집 12곳">맛집 <em>12</em></button>
-        <button type="button" data-type="술집" role="tab" aria-selected="false" aria-label="술집 8곳">술집 <em>8</em></button>
+        <button type="button" data-type="all" role="tab" aria-selected="true" aria-label="전체 __TOTAL__곳">전체 <em>__TOTAL__</em></button>
+        <button type="button" data-type="맛집" role="tab" aria-selected="false" aria-label="맛집 __MATJIP__곳">맛집 <em>__MATJIP__</em></button>
+        <button type="button" data-type="술집" role="tab" aria-selected="false" aria-label="술집 __SULJIP__곳">술집 <em>__SULJIP__</em></button>
       </div>
       <button type="button" class="sound" id="soundBtn" data-on="false" aria-pressed="false"></button>
     </div>
