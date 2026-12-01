@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF1DF">
+<title>대전 유성구 맛집·술집 지도 · 봉명동 관평동 죽동 궁동</title>
+<meta name="description" content="대전 유성구 봉명동·관평동·죽동·궁동의 검증된 맛집 12곳, 술집 8곳을 한 장의 그림 지도에서. 메뉴·가격·영업시간·지도 링크까지.">
+<meta property="og:title" content="대전 유성구 맛집·술집 지도">
+<meta property="og:description" content="봉명동·관평동·죽동·궁동 맛집 12 · 술집 8곳을 그림 지도에서 한눈에.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23D9663F'/%3E%3Cpath d='M50 24c-11 0-19 8-19 18 0 13 19 30 19 30s19-17 19-30c0-10-8-18-19-18zm0 25a7 7 0 110-14 7 7 0 010 14z' fill='%23FFFBF0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hdr">
+    <button class="back" id="backBtn" type="button" aria-label="유성구 전체 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      유성구 전체
+    </button>
+    <div class="hdr-txt">
+      <h1>대전 유성구 맛집·술집 지도</h1>
+      <p id="hdrSub">봉명동 · 관평동 · 죽동 · 궁동 · <b id="hdrCount">20</b>곳</p>
+    </div>
+    <button class="icon-btn" id="shareBtn" type="button" aria-label="지도 링크 복사">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>
+    </button>
+  </header>
+
+  <div class="stage">
+    <div class="mapwrap">
+      <svg id="map" viewBox="0 0 1000 1480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="대전 유성구 봉명동 관평동 죽동 궁동 맛집 술집 그림 지도">
+        <defs>
+          <radialGradient id="gPaper" cx="46%" cy="32%" r="76%">
+            <stop offset="0" stop-color="#FDF8EB"/>
+            <stop offset="0.55" stop-color="#F9F0DC"/>
+            <stop offset="1" stop-color="#F3E6CC"/>
+          </radialGradient>
+          <linearGradient id="gRiver" x1="0" y1="0" x2="1" y2="0.4">
+            <stop offset="0" stop-color="#C6DFE7"/>
+            <stop offset="1" stop-color="#A7CDDC"/>
+          </linearGradient>
+          <linearGradient id="gHillA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#E4EDCD"/><stop offset="1" stop-color="#D3E0B4"/>
+          </linearGradient>
+          <linearGradient id="gHillB" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#EEF3DA"/><stop offset="1" stop-color="#DEE8C2"/>
+          </linearGradient>
+          <filter id="tagShadow" x="-60%" y="-90%" width="220%" height="300%">
+            <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#8A5E2E" flood-opacity="0.22"/>
+          </filter>
+          <filter id="pinShadow" x="-120%" y="-120%" width="340%" height="340%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#7A5230" flood-opacity="0.28"/>
+          </filter>
+          <filter id="blobShadow" x="-30%" y="-30%" width="160%" height="170%">
+            <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#8B6034" flood-opacity="0.2"/>
+          </filter>
+          <pattern id="paperDots" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#DFCBAA" opacity="0.55"/>
+          </pattern>
+          <symbol id="tree" overflow="visible">
+            <path d="M0 0v-11" stroke="#B58C5F" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="0" cy="-18" r="9.5" fill="#9EB77B"/>
+            <circle cx="-7" cy="-12" r="6.6" fill="#B6C992"/>
+            <circle cx="7" cy="-12.5" r="6.6" fill="#8DA96A"/>
+          </symbol>
+          <symbol id="cloud" overflow="visible">
+            <ellipse cx="0" cy="0" rx="44" ry="18" fill="#FFFDF5"/>
+            <ellipse cx="24" cy="-9" rx="28" ry="17" fill="#FFFDF5"/>
+            <ellipse cx="-26" cy="-5" rx="24" ry="14" fill="#FFFDF5"/>
+          </symbol>
+          <symbol id="house" overflow="visible">
+            <rect x="-9" y="-1" width="18" height="12" rx="1.5" fill="#FFF7E7" stroke="#DCC29A" stroke-width="1.3"/>
+            <path d="M-11.5 0 L0 -11 L11.5 0 Z" fill="#D3906A" stroke="#B4673C" stroke-width="1.3" stroke-linejoin="round"/>
+            <rect x="-2.4" y="4.4" width="4.8" height="6.6" fill="#C9A87C"/>
+          </symbol>
+          <symbol id="compass" overflow="visible">
+            <circle r="26" fill="#FFFBF0" stroke="#E0CBA9" stroke-width="2"/>
+            <path d="M0 -17 L5.5 1 L0 -2.5 L-5.5 1 Z" fill="#C2552F"/>
+            <path d="M0 17 L5.5 -1 L0 2.5 L-5.5 -1 Z" fill="#BCA88E"/>
+            <text y="-31" text-anchor="middle" font-size="13" fill="#8A7460" font-family="Jua, sans-serif">N</text>
+          </symbol>
+__DEFS__
+        </defs>
+
+        <rect x="-800" y="-800" width="2600" height="3100" fill="url(#gPaper)"/>
+        <rect x="-800" y="-800" width="2600" height="3100" fill="url(#paperDots)" opacity="0.5"/>
+
+        <g id="terrain">
+          <!-- hills & woods (north-west) -->
+          <path d="M-80 486 Q 40 312 184 452 Q 268 372 372 478 Q 432 416 512 486 Z" fill="url(#gHillB)"/>
+          <path d="M-80 520 Q 62 386 214 494 Q 306 442 412 520 Z" fill="url(#gHillA)"/>
+          <path d="M-80 520 Q 62 386 214 494 Q 306 442 412 520" fill="none" stroke="#BCCE95" stroke-width="3.4"/>
+          <use href="#tree" transform="translate(30 492) scale(1.7)"/>
+          <use href="#tree" transform="translate(78 510) scale(1.3)"/>
+          <use href="#tree" transform="translate(122 494) scale(1.55)"/>
+          <use href="#tree" transform="translate(176 506) scale(1.2)"/>
+          <use href="#tree" transform="translate(232 490) scale(1.45)"/>
+          <use href="#tree" transform="translate(292 506) scale(1.1)"/>
+          <use href="#tree" transform="translate(348 492) scale(1.35)"/>
+          <use href="#tree" transform="translate(398 508) scale(1.05)"/>
+          <use href="#tree" transform="translate(150 456) scale(0.95)"/>
+          <use href="#tree" transform="translate(322 444) scale(0.85)"/>
+
+          <!-- 관평 수변공원 -->
+          <g>
+            <ellipse cx="756" cy="556" rx="52" ry="29" fill="url(#gRiver)"/>
+            <ellipse cx="756" cy="556" rx="52" ry="29" fill="none" stroke="#CFE8D2" stroke-width="4" opacity="0.85"/>
+            <ellipse cx="742" cy="550" rx="7" ry="4" fill="#8FB68C" opacity="0.75"/>
+            <ellipse cx="768" cy="562" rx="5.5" ry="3.4" fill="#8FB68C" opacity="0.6"/>
+            <use href="#tree" transform="translate(700 540) scale(0.85)"/>
+            <use href="#tree" transform="translate(812 552) scale(0.75)"/>
+          </g>
+
+          <!-- 갑천 -->
+          <path d="M968 10 C 908 246 874 468 850 700 C 826 930 764 1186 724 1476" fill="none" stroke="#B6D6E2" stroke-width="44" stroke-linecap="round"/>
+          <path d="M968 10 C 908 246 874 468 850 700 C 826 930 764 1186 724 1476" fill="none" stroke="url(#gRiver)" stroke-width="34" stroke-linecap="round"/>
+          <path d="M964 40 C 908 250 878 460 856 690" fill="none" stroke="#E6F3F7" stroke-width="5" opacity="0.7" stroke-linecap="round"/>
+          <text x="922" y="790" font-family="Jua, sans-serif" font-size="24" fill="#7AA5B4" letter-spacing="4" text-anchor="middle">갑천</text>
+
+          <!-- roads (casing + fill) -->
+          <g fill="none" stroke-linecap="round">
+            <g stroke="#E4CCA2" stroke-width="17">
+              <path d="M300 1196 Q 424 1074 502 992"/>
+              <path d="M296 782 Q 420 852 492 916"/>
+              <path d="M604 894 Q 712 604 692 404"/>
+              <path d="M206 1338 Q 246 1128 214 934"/>
+            </g>
+            <g stroke="#FFF8E8" stroke-width="10">
+              <path d="M300 1196 Q 424 1074 502 992"/>
+              <path d="M296 782 Q 420 852 492 916"/>
+              <path d="M604 894 Q 712 604 692 404"/>
+              <path d="M206 1338 Q 246 1128 214 934"/>
+            </g>
+          </g>
+
+          <!-- scattered trees -->
+          <use href="#tree" transform="translate(468 520) scale(1.15)"/>
+          <use href="#tree" transform="translate(946 486) scale(1.15)"/>
+          <use href="#tree" transform="translate(952 720) scale(0.95)"/>
+          <use href="#tree" transform="translate(878 1140) scale(1.2)"/>
+          <use href="#tree" transform="translate(884 1336) scale(1.3)"/>
+          <use href="#tree" transform="translate(96 960) scale(1.15)"/>
+          <use href="#tree" transform="translate(64 1050) scale(0.95)"/>
+          <use href="#tree" transform="translate(352 1140) scale(1.05)"/>
+          <use href="#tree" transform="translate(596 108) scale(1.3)"/>
+          <use href="#tree" transform="translate(440 176) scale(1)"/>
+          <use href="#tree" transform="translate(120 1424) scale(1.2)"/>
+          <use href="#tree" transform="translate(962 1010) scale(0.9)"/>
+          <use href="#tree" transform="translate(600 1240) scale(1)"/>
+
+
+          <!-- 논밭 · 숲 -->
+          <g opacity="0.95">
+            <g transform="translate(492 566) rotate(-7)">
+              <path d="M-58 -34 Q -18 -41 55 -31 Q 63 -4 54 31 Q 8 39 -52 32 Q -63 2 -58 -34 Z" fill="#D9E5A8" stroke="#B3C37C" stroke-width="2.2"/>
+              <path d="M-48 -26 Q -18 -31 46 -24 Q 53 -2 46 25 Q 8 31 -44 26 Q -54 2 -48 -26 Z" fill="none" stroke="#B7C67E" stroke-width="1.8" stroke-dasharray="7 6" opacity="0.85"/>
+              <g fill="#B9C97C" opacity="0.85">
+                <circle cx="-26" cy="-6" r="3.2"/><circle cx="-8" cy="10" r="2.8"/><circle cx="12" cy="-10" r="3"/>
+                <circle cx="30" cy="6" r="2.6"/><circle cx="2" cy="-2" r="2.4"/>
+              </g>
+            </g>
+            <g transform="translate(628 700) rotate(11)">
+              <path d="M-46 -28 Q -10 -33 44 -26 Q 50 -2 43 25 Q 6 31 -42 26 Q -50 2 -46 -28 Z" fill="#DFE9B4" stroke="#B8C783" stroke-width="2"/>
+              <path d="M-38 -21 Q -10 -26 36 -21 Q 42 -2 36 20 Q 6 25 -35 20 Q -44 2 -38 -21 Z" fill="none" stroke="#B7C67E" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.8"/>
+              <g fill="#B9C97C" opacity="0.85">
+                <circle cx="-20" cy="-4" r="2.8"/><circle cx="-2" cy="8" r="2.4"/><circle cx="18" cy="-6" r="2.6"/>
+              </g>
+            </g>
+            <g transform="translate(766 1180) rotate(-5)">
+              <path d="M-45 -27 Q -8 -32 43 -25 Q 49 -2 42 24 Q 5 30 -41 25 Q -49 2 -45 -27 Z" fill="#D6E3A4" stroke="#AFC078" stroke-width="2"/>
+              <path d="M-37 -20 Q -8 -25 35 -20 Q 41 -2 35 19 Q 5 24 -34 19 Q -43 2 -37 -20 Z" fill="none" stroke="#AFC078" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.8"/>
+              <g fill="#B0C274" opacity="0.85">
+                <circle cx="-19" cy="-3" r="2.8"/><circle cx="0" cy="9" r="2.4"/><circle cx="17" cy="-5" r="2.6"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- 작은 집들 -->
+          <use href="#house" transform="translate(342 802) scale(1.25)"/>
+          <use href="#house" transform="translate(372 828) scale(1.05)"/>
+          <use href="#house" transform="translate(372 1044) scale(1.2)"/>
+          <use href="#house" transform="translate(404 1068) scale(1)"/>
+          <use href="#house" transform="translate(684 556) scale(1.15)"/>
+          <use href="#house" transform="translate(712 606) scale(0.95)"/>
+
+          <use href="#tree" transform="translate(560 452) scale(1.1)"/>
+          <use href="#tree" transform="translate(592 476) scale(0.9)"/>
+          <use href="#tree" transform="translate(524 486) scale(1)"/>
+          <use href="#tree" transform="translate(806 1010) scale(1.1)"/>
+          <use href="#tree" transform="translate(772 902) scale(0.95)"/>
+
+          <!-- 유성천 -->
+          <path d="M-30 1152 C 46 1136 112 1096 168 1062" fill="none" stroke="#CBE4EC" stroke-width="13" stroke-linecap="round"/>
+          <path d="M-30 1152 C 46 1136 112 1096 168 1062" fill="none" stroke="#E9F5F8" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+          <text x="22" y="1178" font-family="Jua, sans-serif" font-size="14" fill="#7FA9B8" letter-spacing="1">유성천</text>
+
+          <!-- clouds -->
+          <use href="#cloud" transform="translate(772 92) scale(1.3)" opacity="0.92"/>
+          <use href="#cloud" transform="translate(420 74) scale(0.85)" opacity="0.8"/>
+          <use href="#cloud" transform="translate(212 226) scale(0.7)" opacity="0.5"/>
+
+          <!-- red seal stamp -->
+          <g transform="translate(102 108) rotate(-7)" opacity="0.94">
+            <rect x="-36" y="-36" width="72" height="72" rx="11" fill="#C8513C"/>
+            <rect x="-28" y="-28" width="56" height="56" rx="6" fill="none" stroke="#FFF3E4" stroke-width="2" opacity="0.7"/>
+            <text y="-2" text-anchor="middle" font-family="Jua, sans-serif" font-size="25" fill="#FFF3E4">유성</text>
+            <text y="22" text-anchor="middle" font-family="Jua, sans-serif" font-size="12" fill="#FFF3E4" opacity="0.92" letter-spacing="1.5">맛집지도</text>
+          </g>
+          <text x="102" y="176" text-anchor="middle" font-family="Jua, sans-serif" font-size="16" fill="#A08B76" letter-spacing="1">스무 곳의 한 끼</text>
+
+          <!-- scale bar -->
+          <g transform="translate(48 214)" stroke="#B49A78" stroke-width="2" fill="none">
+            <path d="M0 0 v-7 M0 0 h70 M70 0 v-7 M35 0 v-4"/>
+            <text x="0" y="20" font-family="Jua, sans-serif" font-size="13" fill="#A08B76" stroke="none">0</text>
+            <text x="70" y="20" text-anchor="end" font-family="Jua, sans-serif" font-size="13" fill="#A08B76" stroke="none">500m</text>
+          </g>
+
+          <use href="#compass" transform="translate(898 1290)"/>
+          <text x="700" y="1442" text-anchor="middle" font-family="Jua, sans-serif" font-size="15" fill="#B29B82" letter-spacing="0.5">그림 지도 · 위치는 대략적인 상대 위치예요</text>
+        </g>
+
+        <g id="hoods">
+__HOODS__
+        </g>
+
+        <g id="pins"></g>
+      </svg>
+
+      <div class="hint" id="hint">동네를 눌러 들어가 보세요</div>
+      <div class="strip" id="strip"></div>
+    </div>
+
+    <aside class="sidebar" aria-label="가게 목록">
+      <div class="sidebar-hd">
+        <h2>가게 목록</h2>
+        <span>누르면 지도에 표시돼요</span>
+      </div>
+      <div class="sidebar-list" id="sidebarList"></div>
+      <div class="sidebar-empty" id="sidebarEmpty" style="display:none">조건에 맞는 곳이 없어요</div>
+    </aside>
+  </div>
+
+  <nav class="controls" aria-label="목록 필터">
+    <div class="c-row1">
+      <div class="tabs" id="tabs" role="tablist" aria-label="맛집 술집">
+        <span class="pill" id="tabPill" aria-hidden="true"></span>
+        <button type="button" data-type="all" role="tab" aria-selected="true">전체 <em>20</em></button>
+        <button type="button" data-type="맛집" role="tab" aria-selected="false">맛집 <em>12</em></button>
+        <button type="button" data-type="술집" role="tab" aria-selected="false">술집 <em>8</em></button>
+      </div>
+      <button type="button" class="sound" id="soundBtn" data-on="false" aria-pressed="false"></button>
+    </div>
+    <div class="chips" id="chips" aria-label="음식 종류로 거르기"></div>
+  </nav>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="가게 정보" tabindex="-1">
+  <div class="sheet-scroll" id="sheetScroll"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="venue-data">__DATA__</script>
+<script>
+__JS__
+</script>
+</body>
+</html>

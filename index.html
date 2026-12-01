@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF1DF">
+<title>대전 유성구 맛집·술집 지도 · 봉명동 관평동 죽동 궁동</title>
+<meta name="description" content="대전 유성구 봉명동·관평동·죽동·궁동의 검증된 맛집 12곳, 술집 8곳을 한 장의 그림 지도에서. 메뉴·가격·영업시간·지도 링크까지.">
+<meta property="og:title" content="대전 유성구 맛집·술집 지도">
+<meta property="og:description" content="봉명동·관평동·죽동·궁동 맛집 12 · 술집 8곳을 그림 지도에서 한눈에.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23D9663F'/%3E%3Cpath d='M50 24c-11 0-19 8-19 18 0 13 19 30 19 30s19-17 19-30c0-10-8-18-19-18zm0 25a7 7 0 110-14 7 7 0 010 14z' fill='%23FFFBF0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* ===== 대전 유성구 맛집·술집 지도 — styles ===== */
+:root{
+  --paper:#FAF1DF;
+  --paper-2:#F5E7CE;
+  --panel:#FFFBF3;
+  --panel-2:#FFF7E9;
+  --ink:#4A382A;
+  --ink-2:#7C6552;
+  --ink-3:#A08B76;
+  --line:#EADCC4;
+  --line-2:#E0CDAE;
+  --accent:#D9663F;
+  --accent-2:#C2552F;
+  --shadow-sm:0 2px 8px rgba(122,84,44,.10);
+  --shadow-md:0 8px 24px rgba(122,84,44,.14);
+  --shadow-lg:0 18px 50px rgba(110,74,38,.22);
+  --r-sm:10px; --r-md:16px; --r-lg:22px; --r-xl:28px;
+  --font-title:'Jua','Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  --font-body:'Gowun Dodum',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.68,.16,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--ink);
+  background-color:#F7EDDA;
+  background-image:
+    radial-gradient(1200px 700px at 15% -10%, #FFFCF3 0%, rgba(255,252,243,0) 60%),
+    radial-gradient(900px 600px at 100% 0%, #FFF4DF 0%, rgba(255,244,223,0) 55%),
+    radial-gradient(circle at 50% 100%, #F3E3C6 0%, rgba(243,227,198,0) 60%);
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
+}
+button{font-family:inherit;color:inherit}
+img{display:block}
+
+.app{height:100dvh;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+/* ---------- header ---------- */
+.hdr{
+  position:relative;z-index:20;flex:0 0 auto;
+  display:flex;align-items:center;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background:linear-gradient(180deg,rgba(250,241,223,.96),rgba(250,241,223,.82));
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(224,205,174,.55);
+}
+.back{
+  flex:0 0 auto;display:none;align-items:center;gap:4px;
+  height:34px;padding:0 12px 0 8px;border-radius:999px;
+  background:var(--panel);border:1px solid var(--line-2);
+  box-shadow:var(--shadow-sm);font-size:13px;font-weight:700;color:var(--ink);
+  cursor:pointer;
+}
+.back.show{display:inline-flex;animation:popIn .28s var(--ease)}
+.back svg{width:14px;height:14px}
+@keyframes popIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.hdr-txt{min-width:0;flex:1}
+.hdr h1{
+  margin:0;font-family:var(--font-title);font-size:19px;line-height:1.15;letter-spacing:-.01em;
+  color:#3E2E22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.hdr p{margin:2px 0 0;font-size:11.5px;color:var(--ink-2);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr p b{color:var(--accent-2);font-weight:700}
+.hdr p .hn{color:#3E2E22;font-weight:700}
+.icon-btn{
+  flex:0 0 auto;width:36px;height:36px;border-radius:50%;
+  background:var(--panel);border:1px solid var(--line-2);box-shadow:var(--shadow-sm);
+  display:grid;place-items:center;cursor:pointer;
+}
+.icon-btn:active{transform:scale(.94)}
+
+/* ---------- stage / map ---------- */
+.stage{position:relative;flex:1 1 auto;display:flex;min-height:0}
+.mapwrap{position:relative;flex:1 1 auto;min-width:0;overflow:hidden;background:#F8EEDA}
+#map{display:block;width:100%;height:100%;touch-action:manipulation}
+
+/* svg map bits */
+.hood{cursor:pointer;outline:none;transition:opacity .5s var(--ease)}
+.hood .hood-inner{opacity:.55}
+.hood:focus-visible .hood-main{stroke-width:7}
+body.zoomed .hood:not(.active){opacity:.3}
+body.zoomed .hood:not(.active) .hood-tag{opacity:0;pointer-events:none}
+.hood-tag{cursor:pointer;transition:opacity .35s var(--ease)}
+.hood.empty{opacity:.5}
+.card-links{position:sticky;bottom:-2px;z-index:2;padding-top:14px;padding-bottom:4px;
+  background:linear-gradient(180deg,rgba(255,251,243,0) 0%,#FFFBF3 42%)}
+.hood-tag .tag-bg{fill:#FFFBF0;stroke-width:2;filter:url(#tagShadow)}
+.hood-tag .tag-name{font-family:var(--font-title);font-size:30px;fill:#41301F;text-anchor:middle;dominant-baseline:middle}
+.hood-tag .tag-count{font-family:var(--font-title);font-size:19px;fill:#FFFBF0;text-anchor:middle;dominant-baseline:middle}
+.hood-tag .tag-dot{stroke:#FFFBF0;stroke-width:2}
+
+.pin{cursor:pointer;transition:opacity .35s var(--ease)}
+.pin .pin-dot{stroke:#FFFDF6;stroke-width:3.2}
+.pin .pin-shade{fill:rgba(110,74,38,.18)}
+.pin .pin-glyph{fill:#FFFDF6;pointer-events:none}
+.pin .pin-label{
+  font-family:var(--font-body);font-size:20px;font-weight:700;fill:#3E2E22;
+  text-anchor:middle;paint-order:stroke;stroke:#FBF3E4;stroke-width:5.5;stroke-linejoin:round;
+  opacity:0;transition:opacity .3s var(--ease);pointer-events:none;
+}
+body.zoomed .pin.show-label .pin-label{opacity:1}
+body.zoomed .pin:not(.show-label){opacity:.18;pointer-events:none}
+.pin:hover .pin-dot,.pin:focus-visible .pin-dot{stroke-width:4.4}
+.pin.dim{opacity:.16;pointer-events:none}
+.pin .pin-pulse{fill:none;stroke-width:2;opacity:0}
+
+/* floating bits over the map */
+.zoom-out{
+  position:absolute;top:12px;left:12px;z-index:6;display:none;align-items:center;gap:5px;
+  height:36px;padding:0 14px 0 10px;border-radius:999px;
+  background:rgba(255,251,240,.95);border:1px solid var(--line-2);
+  box-shadow:var(--shadow-md);font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;
+  backdrop-filter:blur(6px);
+}
+body.zoomed .zoom-out{display:inline-flex;animation:popIn .3s var(--ease)}
+.zoom-out svg{width:15px;height:15px}
+.hood-pill{display:none}
+.hint{
+  position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;
+  padding:7px 14px;border-radius:999px;background:rgba(74,56,42,.82);color:#FFF8E9;
+  font-size:11.5px;letter-spacing:.01em;white-space:nowrap;
+  transition:opacity .4s var(--ease);pointer-events:none;
+}
+.hint.gone{opacity:0}
+
+/* strip of mini cards (zoom mode) */
+.strip{
+  position:absolute;left:0;right:0;bottom:8px;z-index:7;
+  display:flex;gap:8px;padding:6px 12px 10px;overflow-x:auto;overscroll-behavior-x:contain;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  transform:translateY(130%);transition:transform .4s var(--ease);
+}
+.strip::-webkit-scrollbar{display:none}
+body.zoomed .strip{transform:none}
+body.zoomed .hint{opacity:0}
+.mini{
+  flex:0 0 auto;width:132px;display:flex;flex-direction:column;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow-md);cursor:pointer;padding:0;text-align:left;
+}
+.mini img{width:100%;height:62px;object-fit:cover}
+.mini .mini-t{padding:6px 8px 7px}
+.mini .mini-n{font-family:var(--font-title);font-size:12.5px;line-height:1.2;color:#3E2E22;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .mini-c{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:10px;color:var(--ink-2)}
+.mini i{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+
+/* ---------- sidebar (desktop) ---------- */
+.sidebar{display:none;flex:0 0 372px;flex-direction:column;min-height:0;
+  background:linear-gradient(180deg,#FFFBF2,#FDF4E3);border-left:1px solid var(--line)}
+.sidebar-hd{padding:12px 16px 8px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sidebar-hd h2{font-family:var(--font-title);font-size:15px;margin:0;font-weight:400}
+.sidebar-hd span{font-size:11px;color:var(--ink-3)}
+.sidebar-list{flex:1;overflow-y:auto;padding:0 12px 16px;display:flex;flex-direction:column;gap:8px}
+.row{
+  display:flex;gap:10px;align-items:center;padding:8px;border-radius:14px;
+  background:var(--panel);border:1px solid var(--line);cursor:pointer;text-align:left;
+  transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s;
+}
+.row:hover{transform:translateY(-1px);box-shadow:var(--shadow-md);border-color:var(--line-2)}
+.row img{width:58px;height:58px;border-radius:10px;object-fit:cover;flex:0 0 auto}
+.row .row-t{min-width:0;flex:1}
+.row .row-n{font-family:var(--font-title);font-size:13.5px;line-height:1.25;color:#3E2E22;display:block;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .row-m{font-size:11px;color:var(--ink-2);margin-top:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.row .row-price{font-size:11px;color:var(--accent-2);font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.dim{display:none}
+.sidebar-empty{padding:24px 16px;font-size:12.5px;color:var(--ink-3);text-align:center;line-height:1.6}
+
+/* ---------- bottom controls ---------- */
+.controls{
+  position:relative;z-index:15;flex:0 0 auto;
+  padding:9px 12px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(255,251,242,.92),#FFF9EC);
+  border-top:1px solid var(--line);
+  box-shadow:0 -8px 24px rgba(122,84,44,.07);
+}
+row1{display:block}
+row1{display:block}
+.c-row1{display:flex;align-items:center;gap:8px}
+.tabs{
+  position:relative;flex:1 1 auto;display:grid;grid-template-columns:repeat(3,1fr);
+  background:#F1E4CB;border-radius:12px;padding:3px;height:38px;
+}
+.tabs .pill{
+  position:absolute;top:3px;left:3px;height:32px;width:calc((100% - 6px)/3);border-radius:9px;
+  background:#FFFDF7;box-shadow:0 2px 8px rgba(122,84,44,.14);
+  transition:transform .32s var(--ease);pointer-events:none;
+}
+.tabs button{
+  position:relative;z-index:1;border:0;background:transparent;border-radius:9px;
+  font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  transition:color .2s;
+}
+.tabs button em{font-style:normal;font-size:10.5px;opacity:.62;font-weight:400}
+.tabs button[aria-selected="true"]{color:#3E2E22}
+.tabs button[aria-selected="true"] em{opacity:.75}
+.sound{
+  flex:0 0 auto;height:38px;display:inline-flex;align-items:center;gap:5px;
+  padding:0 12px;border-radius:12px;border:1px solid var(--line-2);
+  background:var(--panel);box-shadow:var(--shadow-sm);cursor:pointer;
+  font-size:11.5px;font-weight:700;color:var(--ink);
+  transition:background .2s,border-color .2s;
+}
+.sound[data-on="true"]{background:#FFF1D6;border-color:#E7C894}
+.sound .snd-ico{font-size:13px;line-height:1}
+.chips{
+  display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:2px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;
+  border-radius:999px;border:1px solid var(--line-2);background:var(--panel);
+  font-size:11.5px;font-weight:700;color:var(--ink-2);cursor:pointer;
+  transition:all .18s var(--ease);
+}
+.chip i{width:8px;height:8px;border-radius:50%}
+.chip em{font-style:normal;font-size:10px;opacity:.6;font-weight:400}
+.chip[aria-pressed="true"]{background:#4A382A;border-color:#4A382A;color:#FFF8E9;transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.chip[aria-pressed="true"] em{opacity:.8}
+
+/* ---------- venue sheet ---------- */
+.backdrop{
+  position:fixed;inset:0;z-index:40;background:rgba(60,42,28,.38);
+  backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);
+}
+.backdrop.show{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;z-index:41;left:0;right:0;bottom:0;
+  max-height:88dvh;display:flex;flex-direction:column;
+  background:var(--panel);border-radius:26px 26px 0 0;
+  box-shadow:var(--shadow-lg);
+  transform:translateY(102%);transition:transform .42s var(--ease);
+  overflow:hidden;
+}
+.sheet.show{transform:none}
+.sheet-scroll{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.card-media{position:relative;aspect-ratio:16/9;background:#E8D9BF;flex:0 0 auto}
+.card-media img{width:100%;height:100%;object-fit:cover}
+.card-media::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(60,42,28,.24) 0%,rgba(60,42,28,0) 34%,rgba(60,42,28,.05) 100%);
+  pointer-events:none;
+}
+.card-close{
+  position:absolute;top:10px;right:10px;z-index:2;width:32px;height:32px;border-radius:50%;
+  border:0;background:rgba(255,251,243,.9);color:#4A382A;font-size:15px;cursor:pointer;
+  display:grid;place-items:center;box-shadow:var(--shadow-sm);backdrop-filter:blur(4px);
+}
+.card-close:active{transform:scale(.92)}
+.card-grip{
+  position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
+  width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.6);
+}
+.card-body{padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+.card-top{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.card-name{margin:0;font-family:var(--font-title);font-size:20px;line-height:1.24;color:#3A2A1E;font-weight:400;letter-spacing:-.01em}
+.type-badge{
+  flex:0 0 auto;padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.02em;
+}
+.type-badge.matjip{background:#FBE6D6;color:#B0512B;border:1px solid #F0C9AE}
+.type-badge.suljip{background:#E8E4F6;color:#5B4F94;border:1px solid #D2CAEC}
+.card-sub{margin:7px 0 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2)}
+.card-sub .hoodname{font-weight:700;color:#4A382A}
+.card-sub .cat{display:inline-flex;align-items:center;gap:4px}
+.card-sub i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.card-desc{margin:10px 0 0;font-size:12.8px;line-height:1.68;color:#57432F}
+.menu{
+  list-style:none;margin:13px 0 0;padding:11px 12px;border-radius:14px;
+  background:linear-gradient(180deg,#FBF1DC,#FDF7EA);border:1px solid #F0E1C6;
+}
+.menu-title{font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:.06em;margin:0 0 7px}
+.menu li{display:flex;align-items:baseline;gap:6px;font-size:12.3px;line-height:1.5;padding:2px 0}
+.menu li span{color:#4E3A28;min-width:0}
+.menu li .dots{flex:1 1 auto;border-bottom:1px dotted #D9C6A6;transform:translateY(-3px);min-width:8px}
+.menu li b{flex:0 0 auto;font-weight:700;color:#8A4A2C;font-size:12px;white-space:nowrap}
+.facts{display:grid;grid-template-columns:1fr;gap:0;margin-top:12px;border-top:1px solid var(--line)}
+.fact{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.5}
+.fact .k{flex:0 0 62px;color:var(--ink-3);font-size:11px;padding-top:1px}
+.fact .v{flex:1;color:#4E3A28;min-width:0}
+.fact .v small{display:block;color:var(--ink-3);font-size:10.5px;margin-top:1px}
+.fact .v .star{color:#D98A28;font-weight:700}
+.card-links{display:flex;gap:8px;margin-top:14px}
+.card-links a{
+  flex:1;height:44px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:12.5px;font-weight:700;text-decoration:none;letter-spacing:-.01em;
+}
+.btn-naver{background:#03C75A;color:#fff;box-shadow:0 4px 12px rgba(3,199,90,.24)}
+.btn-kakao{background:#FEE500;color:#3A1D1D;box-shadow:0 4px 12px rgba(254,229,0,.28)}
+.card-links a:active{transform:translateY(1px)}
+.disclaimer{
+  margin:12px 0 0;font-size:10.5px;line-height:1.6;color:#9A8672;text-align:center;
+}
+.disclaimer::before{content:"＊ "}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;
+  transform:translate(-50%,10px);opacity:0;pointer-events:none;
+  background:rgba(58,42,30,.92);color:#FFF8E9;font-size:11.5px;
+  padding:8px 14px;border-radius:999px;box-shadow:var(--shadow-md);
+  transition:opacity .25s,transform .25s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- desktop ---------- */
+@media (min-width:980px){
+  .app{max-width:1180px;margin:0 auto;background:rgba(255,251,242,.5)}
+  .mapwrap{max-width:660px;margin:0 auto;width:100%}
+  body{background-attachment:fixed}
+  .hdr h1{font-size:22px}
+  .sidebar{display:flex}
+  .controls{padding:12px 18px 14px}
+  .chips{margin-top:9px}
+  .sheet{
+    left:50%;right:auto;top:50%;bottom:auto;width:min(560px,calc(100% - 48px));
+    max-height:min(86dvh,780px);border-radius:24px;
+    transform:translate(-50%,-46%) scale(.96);opacity:0;
+    transition:transform .34s var(--ease),opacity .28s;
+  }
+  .sheet.show{transform:translate(-50%,-50%) scale(1);opacity:1}
+  .card-media{aspect-ratio:16/8.4}
+  .card-body{padding:16px 22px 22px}
+  .card-name{font-size:23px}
+  .card-grip{display:none}
+  .strip{display:none}
+  .hint{top:14px}
+  .facts{grid-template-columns:1fr 1fr;column-gap:18px}
+}
+@media (min-width:980px) and (max-height:760px){
+  .sheet{max-height:92dvh}
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hdr">
+    <button class="back" id="backBtn" type="button" aria-label="유성구 전체 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      유성구 전체
+    </button>
+    <div class="hdr-txt">
+      <h1>대전 유성구 맛집·술집 지도</h1>
+      <p id="hdrSub">봉명동 · 관평동 · 죽동 · 궁동 · <b id="hdrCount">20</b>곳</p>
+    </div>
+    <button class="icon-btn" id="shareBtn" type="button" aria-label="지도 링크 복사">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>
+    </button>
+  </header>
+
+  <div class="stage">
+    <div class="mapwrap">
+      <svg id="map" viewBox="0 0 1000 1480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="대전 유성구 봉명동 관평동 죽동 궁동 맛집 술집 그림 지도">
+        <defs>
+          <radialGradient id="gPaper" cx="46%" cy="32%" r="76%">
+            <stop offset="0" stop-color="#FDF8EB"/>
+            <stop offset="0.55" stop-color="#F9F0DC"/>
+            <stop offset="1" stop-color="#F3E6CC"/>
+          </radialGradient>
+          <linearGradient id="gRiver" x1="0" y1="0" x2="1" y2="0.4">
+            <stop offset="0" stop-color="#C6DFE7"/>
+            <stop offset="1" stop-color="#A7CDDC"/>
+          </linearGradient>
+          <linearGradient id="gHillA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#E4EDCD"/><stop offset="1" stop-color="#D3E0B4"/>
+          </linearGradient>
+          <linearGradient id="gHillB" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#EEF3DA"/><stop offset="1" stop-color="#DEE8C2"/>
+          </linearGradient>
+          <filter id="tagShadow" x="-60%" y="-90%" width="220%" height="300%">
+            <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#8A5E2E" flood-opacity="0.22"/>
+          </filter>
+          <filter id="pinShadow" x="-120%" y="-120%" width="340%" height="340%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#7A5230" flood-opacity="0.28"/>
+          </filter>
+          <filter id="blobShadow" x="-30%" y="-30%" width="160%" height="170%">
+            <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#8B6034" flood-opacity="0.2"/>
+          </filter>
+          <pattern id="paperDots" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#DFCBAA" opacity="0.55"/>
+          </pattern>
+          <symbol id="tree" overflow="visible">
+            <path d="M0 0v-11" stroke="#B58C5F" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="0" cy="-18" r="9.5" fill="#9EB77B"/>
+            <circle cx="-7" cy="-12" r="6.6" fill="#B6C992"/>
+            <circle cx="7" cy="-12.5" r="6.6" fill="#8DA96A"/>
+          </symbol>
+          <symbol id="cloud" overflow="visible">
+            <ellipse cx="0" cy="0" rx="44" ry="18" fill="#FFFDF5"/>
+            <ellipse cx="24" cy="-9" rx="28" ry="17" fill="#FFFDF5"/>
+            <ellipse cx="-26" cy="-5" rx="24" ry="14" fill="#FFFDF5"/>
+          </symbol>
+          <symbol id="house" overflow="visible">
+            <rect x="-9" y="-1" width="18" height="12" rx="1.5" fill="#FFF7E7" stroke="#DCC29A" stroke-width="1.3"/>
+            <path d="M-11.5 0 L0 -11 L11.5 0 Z" fill="#D3906A" stroke="#B4673C" stroke-width="1.3" stroke-linejoin="round"/>
+            <rect x="-2.4" y="4.4" width="4.8" height="6.6" fill="#C9A87C"/>
+          </symbol>
+          <symbol id="compass" overflow="visible">
+            <circle r="26" fill="#FFFBF0" stroke="#E0CBA9" stroke-width="2"/>
+            <path d="M0 -17 L5.5 1 L0 -2.5 L-5.5 1 Z" fill="#C2552F"/>
+            <path d="M0 17 L5.5 -1 L0 2.5 L-5.5 -1 Z" fill="#BCA88E"/>
+            <text y="-31" text-anchor="middle" font-size="13" fill="#8A7460" font-family="Jua, sans-serif">N</text>
+          </symbol>
+<clipPath id="clip-gwanpyeong"><path d="M 889.5 299.3 C 890.1 324.0 873.4 354.3 856.9 375.4 C 840.5 396.6 817.8 413.8 790.6 426.4 C 763.5 438.9 730.0 447.2 693.9 450.5 C 657.8 453.8 606.5 454.0 574.0 446.0 C 541.4 438.1 522.0 419.8 498.5 402.6 C 475.1 385.5 441.3 366.5 433.3 343.2 C 425.3 319.9 441.7 288.7 450.7 263.0 C 459.8 237.3 465.9 206.9 487.7 189.0 C 509.4 171.0 549.2 160.7 581.1 155.3 C 613.1 149.9 645.6 152.4 679.4 156.7 C 713.2 161.0 754.7 169.3 783.7 181.2 C 812.7 193.0 835.6 208.1 853.2 227.7 C 870.8 247.4 888.9 274.7 889.5 299.3 Z"/></clipPath>
+          <radialGradient id="gh-gwanpyeong" cx="38%" cy="24%" r="88%">
+            <stop offset="0" stop-color="#F7E0A3"/>
+            <stop offset="0.62" stop-color="#F4D580"/>
+            <stop offset="1" stop-color="#F4D580"/>
+          </radialGradient>
+          <clipPath id="clip-jukdong"><path d="M 454.0 722.0 C 451.9 744.4 425.6 767.4 408.7 786.9 C 391.8 806.5 377.2 827.1 352.6 839.1 C 328.1 851.1 291.6 855.9 261.3 858.9 C 231.0 861.8 199.6 863.7 170.7 856.8 C 141.9 850.0 108.3 834.5 88.0 817.7 C 67.8 801.0 57.2 779.5 49.3 756.2 C 41.4 732.8 35.6 701.4 40.7 677.7 C 45.8 654.0 59.1 629.6 80.0 613.8 C 100.9 598.1 134.8 591.2 166.2 583.2 C 197.6 575.3 236.2 564.7 268.3 566.1 C 300.5 567.6 333.5 577.7 359.0 592.1 C 384.5 606.6 405.6 631.3 421.5 652.9 C 437.3 674.6 456.1 699.7 454.0 722.0 Z"/></clipPath>
+          <radialGradient id="gh-jukdong" cx="38%" cy="24%" r="88%">
+            <stop offset="0" stop-color="#D8E5B7"/>
+            <stop offset="0.62" stop-color="#C9DB9C"/>
+            <stop offset="1" stop-color="#C9DB9C"/>
+          </radialGradient>
+          <clipPath id="clip-gungdong"><path d="M 701.6 968.1 C 701.9 989.3 706.7 1014.2 693.9 1032.9 C 681.2 1051.6 650.2 1069.3 625.2 1080.4 C 600.2 1091.4 571.4 1098.1 543.9 1099.2 C 516.5 1100.4 487.6 1094.9 460.5 1087.6 C 433.3 1080.3 400.2 1070.0 381.2 1055.5 C 362.2 1041.0 352.7 1021.4 346.7 1000.7 C 340.8 979.9 339.4 953.2 345.5 930.9 C 351.6 908.6 363.0 881.4 383.1 866.8 C 403.1 852.2 440.1 848.7 466.1 843.2 C 492.1 837.7 511.7 832.4 539.0 833.6 C 566.3 834.8 604.5 838.5 630.1 850.6 C 655.6 862.6 680.4 886.4 692.3 906.0 C 704.2 925.5 701.4 947.0 701.6 968.1 Z"/></clipPath>
+          <radialGradient id="gh-gungdong" cx="38%" cy="24%" r="88%">
+            <stop offset="0" stop-color="#EACEDD"/>
+            <stop offset="0.62" stop-color="#E3BCD0"/>
+            <stop offset="1" stop-color="#E3BCD0"/>
+          </radialGradient>
+          <clipPath id="clip-bongmyeong"><path d="M 491.0 1233.6 C 492.7 1255.3 480.4 1281.2 462.7 1301.9 C 444.9 1322.5 412.9 1343.8 384.7 1357.3 C 356.5 1370.8 325.0 1382.2 293.4 1383.0 C 261.9 1383.7 225.8 1369.0 195.4 1361.7 C 164.9 1354.3 131.2 1355.3 110.7 1338.9 C 90.2 1322.6 78.1 1287.4 72.4 1263.4 C 66.8 1239.4 69.7 1216.1 76.6 1194.9 C 83.6 1173.6 94.2 1151.6 114.1 1135.9 C 134.0 1120.1 165.3 1109.3 195.9 1100.4 C 226.5 1091.5 265.4 1081.7 297.9 1082.7 C 330.3 1083.8 364.7 1091.8 390.5 1106.7 C 416.3 1121.6 436.0 1150.9 452.7 1172.1 C 469.5 1193.2 489.3 1212.0 491.0 1233.6 Z"/></clipPath>
+          <radialGradient id="gh-bongmyeong" cx="38%" cy="24%" r="88%">
+            <stop offset="0" stop-color="#F4C9AC"/>
+            <stop offset="0.62" stop-color="#F1B58C"/>
+            <stop offset="1" stop-color="#F1B58C"/>
+          </radialGradient>
+        </defs>
+
+        <rect x="-800" y="-800" width="2600" height="3100" fill="url(#gPaper)"/>
+        <rect x="-800" y="-800" width="2600" height="3100" fill="url(#paperDots)" opacity="0.5"/>
+
+        <g id="terrain">
+          <!-- hills & woods (north-west) -->
+          <path d="M-80 486 Q 40 312 184 452 Q 268 372 372 478 Q 432 416 512 486 Z" fill="url(#gHillB)"/>
+          <path d="M-80 520 Q 62 386 214 494 Q 306 442 412 520 Z" fill="url(#gHillA)"/>
+          <path d="M-80 520 Q 62 386 214 494 Q 306 442 412 520" fill="none" stroke="#BCCE95" stroke-width="3.4"/>
+          <use href="#tree" transform="translate(30 492) scale(1.7)"/>
+          <use href="#tree" transform="translate(78 510) scale(1.3)"/>
+          <use href="#tree" transform="translate(122 494) scale(1.55)"/>
+          <use href="#tree" transform="translate(176 506) scale(1.2)"/>
+          <use href="#tree" transform="translate(232 490) scale(1.45)"/>
+          <use href="#tree" transform="translate(292 506) scale(1.1)"/>
+          <use href="#tree" transform="translate(348 492) scale(1.35)"/>
+          <use href="#tree" transform="translate(398 508) scale(1.05)"/>
+          <use href="#tree" transform="translate(150 456) scale(0.95)"/>
+          <use href="#tree" transform="translate(322 444) scale(0.85)"/>
+
+          <!-- 관평 수변공원 -->
+          <g>
+            <ellipse cx="756" cy="556" rx="52" ry="29" fill="url(#gRiver)"/>
+            <ellipse cx="756" cy="556" rx="52" ry="29" fill="none" stroke="#CFE8D2" stroke-width="4" opacity="0.85"/>
+            <ellipse cx="742" cy="550" rx="7" ry="4" fill="#8FB68C" opacity="0.75"/>
+            <ellipse cx="768" cy="562" rx="5.5" ry="3.4" fill="#8FB68C" opacity="0.6"/>
+            <use href="#tree" transform="translate(700 540) scale(0.85)"/>
+            <use href="#tree" transform="translate(812 552) scale(0.75)"/>
+          </g>
+
+          <!-- 갑천 -->
+          <path d="M968 10 C 908 246 874 468 850 700 C 826 930 764 1186 724 1476" fill="none" stroke="#B6D6E2" stroke-width="44" stroke-linecap="round"/>
+          <path d="M968 10 C 908 246 874 468 850 700 C 826 930 764 1186 724 1476" fill="none" stroke="url(#gRiver)" stroke-width="34" stroke-linecap="round"/>
+          <path d="M964 40 C 908 250 878 460 856 690" fill="none" stroke="#E6F3F7" stroke-width="5" opacity="0.7" stroke-linecap="round"/>
+          <text x="922" y="790" font-family="Jua, sans-serif" font-size="24" fill="#7AA5B4" letter-spacing="4" text-anchor="middle">갑천</text>
+
+          <!-- roads (casing + fill) -->
+          <g fill="none" stroke-linecap="round">
+            <g stroke="#E4CCA2" stroke-width="17">
+              <path d="M300 1196 Q 424 1074 502 992"/>
+              <path d="M296 782 Q 420 852 492 916"/>
+              <path d="M604 894 Q 712 604 692 404"/>
+              <path d="M206 1338 Q 246 1128 214 934"/>
+            </g>
+            <g stroke="#FFF8E8" stroke-width="10">
+              <path d="M300 1196 Q 424 1074 502 992"/>
+              <path d="M296 782 Q 420 852 492 916"/>
+              <path d="M604 894 Q 712 604 692 404"/>
+              <path d="M206 1338 Q 246 1128 214 934"/>
+            </g>
+          </g>
+
+          <!-- scattered trees -->
+          <use href="#tree" transform="translate(468 520) scale(1.15)"/>
+          <use href="#tree" transform="translate(946 486) scale(1.15)"/>
+          <use href="#tree" transform="translate(952 720) scale(0.95)"/>
+          <use href="#tree" transform="translate(878 1140) scale(1.2)"/>
+          <use href="#tree" transform="translate(884 1336) scale(1.3)"/>
+          <use href="#tree" transform="translate(96 960) scale(1.15)"/>
+          <use href="#tree" transform="translate(64 1050) scale(0.95)"/>
+          <use href="#tree" transform="translate(352 1140) scale(1.05)"/>
+          <use href="#tree" transform="translate(596 108) scale(1.3)"/>
+          <use href="#tree" transform="translate(440 176) scale(1)"/>
+          <use href="#tree" transform="translate(120 1424) scale(1.2)"/>
+          <use href="#tree" transform="translate(962 1010) scale(0.9)"/>
+          <use href="#tree" transform="translate(600 1240) scale(1)"/>
+
+
+          <!-- 논밭 · 숲 -->
+          <g opacity="0.95">
+            <g transform="translate(492 566) rotate(-7)">
+              <path d="M-58 -34 Q -18 -41 55 -31 Q 63 -4 54 31 Q 8 39 -52 32 Q -63 2 -58 -34 Z" fill="#D9E5A8" stroke="#B3C37C" stroke-width="2.2"/>
+              <path d="M-48 -26 Q -18 -31 46 -24 Q 53 -2 46 25 Q 8 31 -44 26 Q -54 2 -48 -26 Z" fill="none" stroke="#B7C67E" stroke-width="1.8" stroke-dasharray="7 6" opacity="0.85"/>
+              <g fill="#B9C97C" opacity="0.85">
+                <circle cx="-26" cy="-6" r="3.2"/><circle cx="-8" cy="10" r="2.8"/><circle cx="12" cy="-10" r="3"/>
+                <circle cx="30" cy="6" r="2.6"/><circle cx="2" cy="-2" r="2.4"/>
+              </g>
+            </g>
+            <g transform="translate(628 700) rotate(11)">
+              <path d="M-46 -28 Q -10 -33 44 -26 Q 50 -2 43 25 Q 6 31 -42 26 Q -50 2 -46 -28 Z" fill="#DFE9B4" stroke="#B8C783" stroke-width="2"/>
+              <path d="M-38 -21 Q -10 -26 36 -21 Q 42 -2 36 20 Q 6 25 -35 20 Q -44 2 -38 -21 Z" fill="none" stroke="#B7C67E" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.8"/>
+              <g fill="#B9C97C" opacity="0.85">
+                <circle cx="-20" cy="-4" r="2.8"/><circle cx="-2" cy="8" r="2.4"/><circle cx="18" cy="-6" r="2.6"/>
+              </g>
+            </g>
+            <g transform="translate(766 1180) rotate(-5)">
+              <path d="M-45 -27 Q -8 -32 43 -25 Q 49 -2 42 24 Q 5 30 -41 25 Q -49 2 -45 -27 Z" fill="#D6E3A4" stroke="#AFC078" stroke-width="2"/>
+              <path d="M-37 -20 Q -8 -25 35 -20 Q 41 -2 35 19 Q 5 24 -34 19 Q -43 2 -37 -20 Z" fill="none" stroke="#AFC078" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.8"/>
+              <g fill="#B0C274" opacity="0.85">
+                <circle cx="-19" cy="-3" r="2.8"/><circle cx="0" cy="9" r="2.4"/><circle cx="17" cy="-5" r="2.6"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- 작은 집들 -->
+          <use href="#house" transform="translate(342 802) scale(1.25)"/>
+          <use href="#house" transform="translate(372 828) scale(1.05)"/>
+          <use href="#house" transform="translate(372 1044) scale(1.2)"/>
+          <use href="#house" transform="translate(404 1068) scale(1)"/>
+          <use href="#house" transform="translate(684 556) scale(1.15)"/>
+          <use href="#house" transform="translate(712 606) scale(0.95)"/>
+
+          <use href="#tree" transform="translate(560 452) scale(1.1)"/>
+          <use href="#tree" transform="translate(592 476) scale(0.9)"/>
+          <use href="#tree" transform="translate(524 486) scale(1)"/>
+          <use href="#tree" transform="translate(806 1010) scale(1.1)"/>
+          <use href="#tree" transform="translate(772 902) scale(0.95)"/>
+
+          <!-- 유성천 -->
+          <path d="M-30 1152 C 46 1136 112 1096 168 1062" fill="none" stroke="#CBE4EC" stroke-width="13" stroke-linecap="round"/>
+          <path d="M-30 1152 C 46 1136 112 1096 168 1062" fill="none" stroke="#E9F5F8" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+          <text x="22" y="1178" font-family="Jua, sans-serif" font-size="14" fill="#7FA9B8" letter-spacing="1">유성천</text>
+
+          <!-- clouds -->
+          <use href="#cloud" transform="translate(772 92) scale(1.3)" opacity="0.92"/>
+          <use href="#cloud" transform="translate(420 74) scale(0.85)" opacity="0.8"/>
+          <use href="#cloud" transform="translate(212 226) scale(0.7)" opacity="0.5"/>
+
+          <!-- red seal stamp -->
+          <g transform="translate(102 108) rotate(-7)" opacity="0.94">
+            <rect x="-36" y="-36" width="72" height="72" rx="11" fill="#C8513C"/>
+            <rect x="-28" y="-28" width="56" height="56" rx="6" fill="none" stroke="#FFF3E4" stroke-width="2" opacity="0.7"/>
+            <text y="-2" text-anchor="middle" font-family="Jua, sans-serif" font-size="25" fill="#FFF3E4">유성</text>
+            <text y="22" text-anchor="middle" font-family="Jua, sans-serif" font-size="12" fill="#FFF3E4" opacity="0.92" letter-spacing="1.5">맛집지도</text>
+          </g>
+          <text x="102" y="176" text-anchor="middle" font-family="Jua, sans-serif" font-size="16" fill="#A08B76" letter-spacing="1">스무 곳의 한 끼</text>
+
+          <!-- scale bar -->
+          <g transform="translate(48 214)" stroke="#B49A78" stroke-width="2" fill="none">
+            <path d="M0 0 v-7 M0 0 h70 M70 0 v-7 M35 0 v-4"/>
+            <text x="0" y="20" font-family="Jua, sans-serif" font-size="13" fill="#A08B76" stroke="none">0</text>
+            <text x="70" y="20" text-anchor="end" font-family="Jua, sans-serif" font-size="13" fill="#A08B76" stroke="none">500m</text>
+          </g>
+
+          <use href="#compass" transform="translate(898 1290)"/>
+          <text x="700" y="1442" text-anchor="middle" font-family="Jua, sans-serif" font-size="15" fill="#B29B82" letter-spacing="0.5">그림 지도 · 위치는 대략적인 상대 위치예요</text>
+        </g>
+
+        <g id="hoods">
+<g class="hood" id="hood-gwanpyeong" data-hood="gwanpyeong" role="button" tabindex="0" aria-label="관평동, 5곳, 눌러서 확대">
+          <path class="hood-main" d="M 889.5 299.3 C 890.1 324.0 873.4 354.3 856.9 375.4 C 840.5 396.6 817.8 413.8 790.6 426.4 C 763.5 438.9 730.0 447.2 693.9 450.5 C 657.8 453.8 606.5 454.0 574.0 446.0 C 541.4 438.1 522.0 419.8 498.5 402.6 C 475.1 385.5 441.3 366.5 433.3 343.2 C 425.3 319.9 441.7 288.7 450.7 263.0 C 459.8 237.3 465.9 206.9 487.7 189.0 C 509.4 171.0 549.2 160.7 581.1 155.3 C 613.1 149.9 645.6 152.4 679.4 156.7 C 713.2 161.0 754.7 169.3 783.7 181.2 C 812.7 193.0 835.6 208.1 853.2 227.7 C 870.8 247.4 888.9 274.7 889.5 299.3 Z" fill="url(#gh-gwanpyeong)" stroke="#B98E33" stroke-width="3.6" filter="url(#blobShadow)"/>
+          <g clip-path="url(#clip-gwanpyeong)">
+            <g fill="none" stroke="#FFFCF2" stroke-width="9" stroke-linecap="round" opacity="0.8"><path d="M 427 206 Q 663 228 893 234"/><path d="M 427 414 Q 662 410 893 421"/><path d="M 680 145 Q 719 317 695 455"/></g>
+            <g fill="#A2802C" opacity="0.34"><rect x="-18" y="-10" width="37" height="20" rx="2.5" transform="translate(510 245) rotate(-9)"/><rect x="-12" y="-9" width="23" height="18" rx="2.5" transform="translate(701 393) rotate(-8)"/><rect x="-12" y="-7" width="24" height="14" rx="2.5" transform="translate(821 237) rotate(-10)"/><rect x="-15" y="-8" width="29" height="17" rx="2.5" transform="translate(497 194) rotate(-3)"/><rect x="-17" y="-8" width="33" height="16" rx="2.5" transform="translate(687 261) rotate(-0)"/><rect x="-14" y="-8" width="28" height="17" rx="2.5" transform="translate(616 351) rotate(10)"/><rect x="-16" y="-10" width="32" height="20" rx="2.5" transform="translate(755 267) rotate(-11)"/><rect x="-10" y="-7" width="19" height="14" rx="2.5" transform="translate(563 333) rotate(-6)"/><rect x="-19" y="-13" width="38" height="26" rx="2.5" transform="translate(654 194) rotate(7)"/><rect x="-18" y="-9" width="35" height="18" rx="2.5" transform="translate(780 387) rotate(-8)"/></g>
+            <g opacity="0.85">['<use href="#tree" transform="translate(638 332) scale(1.18)"/>', '<use href="#tree" transform="translate(753 207) scale(0.87)"/>', '<use href="#tree" transform="translate(623 247) scale(0.95)"/>', '<use href="#tree" transform="translate(763 307) scale(1.09)"/>']</g>
+            <rect x="432" y="148" width="456" height="304" fill="url(#paperDots)" opacity="0.4"/>
+          </g>
+          <path d="M 858.5 302.3 C 858.9 321.9 845.2 344.1 830.7 362.3 C 816.2 380.4 796.0 399.3 771.5 411.0 C 747.0 422.6 713.2 430.1 683.9 432.3 C 654.6 434.5 624.1 431.4 595.7 423.9 C 567.2 416.5 535.0 402.6 513.1 387.8 C 491.2 373.1 472.6 354.9 464.5 335.3 C 456.4 315.6 456.4 288.5 464.6 270.1 C 472.7 251.8 491.7 239.6 513.3 225.4 C 534.9 211.2 566.4 193.0 594.0 185.0 C 621.5 176.9 647.7 174.5 678.7 177.1 C 709.7 179.7 754.9 189.4 779.9 200.7 C 804.8 211.9 815.4 227.9 828.5 244.8 C 841.6 261.7 858.2 282.7 858.5 302.3 Z" fill="none" stroke="#FFFDF6" stroke-width="1.8" opacity="0.4" stroke-dasharray="11 10" stroke-linecap="round"/>
+          <g class="hood-tag" id="tag-gwanpyeong" transform="translate(660 84)">
+            <rect class="tag-bg" x="-86" y="-26" width="172" height="52" rx="26" stroke="#B98E33"/>
+            <text class="tag-name" x="-15" y="1">관평동</text>
+            <circle class="tag-dot" cx="55" cy="0" r="16" fill="#A2802C"/>
+            <text class="tag-count" id="cnt-gwanpyeong" x="55" y="1">5</text>
+          </g>
+        </g>
+        <g class="hood" id="hood-jukdong" data-hood="jukdong" role="button" tabindex="0" aria-label="죽동, 5곳, 눌러서 확대">
+          <path class="hood-main" d="M 454.0 722.0 C 451.9 744.4 425.6 767.4 408.7 786.9 C 391.8 806.5 377.2 827.1 352.6 839.1 C 328.1 851.1 291.6 855.9 261.3 858.9 C 231.0 861.8 199.6 863.7 170.7 856.8 C 141.9 850.0 108.3 834.5 88.0 817.7 C 67.8 801.0 57.2 779.5 49.3 756.2 C 41.4 732.8 35.6 701.4 40.7 677.7 C 45.8 654.0 59.1 629.6 80.0 613.8 C 100.9 598.1 134.8 591.2 166.2 583.2 C 197.6 575.3 236.2 564.7 268.3 566.1 C 300.5 567.6 333.5 577.7 359.0 592.1 C 384.5 606.6 405.6 631.3 421.5 652.9 C 437.3 674.6 456.1 699.7 454.0 722.0 Z" fill="url(#gh-jukdong)" stroke="#76913F" stroke-width="3.6" filter="url(#blobShadow)"/>
+          <g clip-path="url(#clip-jukdong)">
+            <g fill="none" stroke="#FFFCF2" stroke-width="9" stroke-linecap="round" opacity="0.8"><path d="M 28 616 Q 226 661 448 629"/><path d="M 28 837 Q 215 828 448 812"/><path d="M 260 563 Q 201 730 223 869"/></g>
+            <g fill="#657C3C" opacity="0.34"><rect x="-18" y="-11" width="37" height="22" rx="2.5" transform="translate(119 706) rotate(8)"/><rect x="-13" y="-12" width="26" height="23" rx="2.5" transform="translate(120 630) rotate(-5)"/><rect x="-18" y="-10" width="36" height="20" rx="2.5" transform="translate(95 682) rotate(6)"/><rect x="-11" y="-12" width="21" height="25" rx="2.5" transform="translate(390 704) rotate(-5)"/><rect x="-10" y="-11" width="20" height="22" rx="2.5" transform="translate(147 802) rotate(-7)"/><rect x="-11" y="-9" width="22" height="18" rx="2.5" transform="translate(103 790) rotate(-11)"/><rect x="-16" y="-9" width="33" height="17" rx="2.5" transform="translate(127 756) rotate(7)"/><rect x="-13" y="-9" width="26" height="17" rx="2.5" transform="translate(272 632) rotate(-2)"/><rect x="-13" y="-8" width="25" height="16" rx="2.5" transform="translate(342 728) rotate(-4)"/><rect x="-16" y="-8" width="31" height="17" rx="2.5" transform="translate(147 620) rotate(-7)"/></g>
+            <g opacity="0.85">['<use href="#tree" transform="translate(330 721) scale(1.12)"/>', '<use href="#tree" transform="translate(284 807) scale(0.95)"/>', '<use href="#tree" transform="translate(378 752) scale(0.86)"/>', '<use href="#tree" transform="translate(279 757) scale(1.24)"/>']</g>
+            <rect x="32" y="566" width="412" height="300" fill="url(#paperDots)" opacity="0.4"/>
+          </g>
+          <path d="M 412.2 722.4 C 412.3 741.2 412.1 759.9 400.2 776.4 C 388.2 793.0 363.5 809.8 340.4 821.8 C 317.2 833.8 289.9 845.8 261.2 848.4 C 232.5 850.9 195.9 844.7 168.2 837.4 C 140.4 830.1 110.8 818.3 94.9 804.4 C 79.0 790.5 78.7 772.1 72.9 753.9 C 67.1 735.6 55.2 714.7 60.0 694.9 C 64.9 675.0 81.8 650.4 102.1 634.8 C 122.3 619.1 155.4 606.5 181.6 600.9 C 207.8 595.3 233.7 599.3 259.2 601.3 C 284.7 603.3 311.2 602.3 334.6 612.7 C 358.0 623.2 386.5 645.7 399.4 664.0 C 412.4 682.3 412.0 703.7 412.2 722.4 Z" fill="none" stroke="#FFFDF6" stroke-width="1.8" opacity="0.4" stroke-dasharray="11 10" stroke-linecap="round"/>
+          <g class="hood-tag" id="tag-jukdong" transform="translate(238 905)">
+            <rect class="tag-bg" x="-86" y="-26" width="172" height="52" rx="26" stroke="#76913F"/>
+            <text class="tag-name" x="-15" y="1">죽동</text>
+            <circle class="tag-dot" cx="55" cy="0" r="16" fill="#657C3C"/>
+            <text class="tag-count" id="cnt-jukdong" x="55" y="1">5</text>
+          </g>
+        </g>
+        <g class="hood" id="hood-gungdong" data-hood="gungdong" role="button" tabindex="0" aria-label="궁동, 5곳, 눌러서 확대">
+          <path class="hood-main" d="M 701.6 968.1 C 701.9 989.3 706.7 1014.2 693.9 1032.9 C 681.2 1051.6 650.2 1069.3 625.2 1080.4 C 600.2 1091.4 571.4 1098.1 543.9 1099.2 C 516.5 1100.4 487.6 1094.9 460.5 1087.6 C 433.3 1080.3 400.2 1070.0 381.2 1055.5 C 362.2 1041.0 352.7 1021.4 346.7 1000.7 C 340.8 979.9 339.4 953.2 345.5 930.9 C 351.6 908.6 363.0 881.4 383.1 866.8 C 403.1 852.2 440.1 848.7 466.1 843.2 C 492.1 837.7 511.7 832.4 539.0 833.6 C 566.3 834.8 604.5 838.5 630.1 850.6 C 655.6 862.6 680.4 886.4 692.3 906.0 C 704.2 925.5 701.4 947.0 701.6 968.1 Z" fill="url(#gh-gungdong)" stroke="#9B6584" stroke-width="3.6" filter="url(#blobShadow)"/>
+          <g clip-path="url(#clip-gungdong)">
+            <g fill="none" stroke="#FFFCF2" stroke-width="9" stroke-linecap="round" opacity="0.8"><path d="M 334 882 Q 526 887 714 883"/><path d="M 334 1067 Q 508 1039 714 1076"/><path d="M 550 827 Q 559 953 509 1105"/></g>
+            <g fill="#875B75" opacity="0.34"><rect x="-19" y="-12" width="37" height="23" rx="2.5" transform="translate(537 908) rotate(0)"/><rect x="-14" y="-7" width="27" height="14" rx="2.5" transform="translate(588 1060) rotate(9)"/><rect x="-13" y="-9" width="26" height="19" rx="2.5" transform="translate(660 926) rotate(6)"/><rect x="-15" y="-12" width="29" height="25" rx="2.5" transform="translate(646 1024) rotate(-7)"/><rect x="-11" y="-8" width="22" height="17" rx="2.5" transform="translate(464 923) rotate(9)"/><rect x="-17" y="-11" width="34" height="22" rx="2.5" transform="translate(519 962) rotate(-11)"/><rect x="-10" y="-12" width="21" height="24" rx="2.5" transform="translate(584 875) rotate(2)"/><rect x="-13" y="-11" width="26" height="23" rx="2.5" transform="translate(532 873) rotate(-7)"/><rect x="-14" y="-11" width="28" height="22" rx="2.5" transform="translate(519 1010) rotate(-3)"/><rect x="-17" y="-8" width="34" height="16" rx="2.5" transform="translate(390 1028) rotate(-8)"/></g>
+            <g opacity="0.85">['<use href="#tree" transform="translate(574 1053) scale(1.17)"/>', '<use href="#tree" transform="translate(476 1005) scale(1.18)"/>', '<use href="#tree" transform="translate(565 1057) scale(1.24)"/>', '<use href="#tree" transform="translate(446 899) scale(0.92)"/>']</g>
+            <rect x="338" y="830" width="372" height="272" fill="url(#paperDots)" opacity="0.4"/>
+          </g>
+          <path d="M 684.5 971.1 C 682.4 989.2 671.2 1011.9 659.5 1026.9 C 647.9 1041.9 633.2 1052.0 614.6 1060.9 C 595.9 1069.8 571.6 1077.2 547.8 1080.4 C 524.0 1083.6 496.9 1086.0 471.9 1080.1 C 446.9 1074.2 414.7 1058.3 397.8 1045.0 C 380.9 1031.7 374.7 1017.3 370.3 1000.3 C 365.9 983.4 367.1 960.3 371.5 943.2 C 376.0 926.0 380.4 910.1 396.9 897.6 C 413.4 885.1 447.3 874.1 470.6 868.1 C 493.9 862.1 512.3 859.3 536.7 861.8 C 561.1 864.4 594.7 874.2 617.2 883.6 C 639.7 893.0 660.6 903.5 671.8 918.1 C 683.0 932.7 686.5 952.9 684.5 971.1 Z" fill="none" stroke="#FFFDF6" stroke-width="1.8" opacity="0.4" stroke-dasharray="11 10" stroke-linecap="round"/>
+          <g class="hood-tag" id="tag-gungdong" transform="translate(524 773)">
+            <rect class="tag-bg" x="-86" y="-26" width="172" height="52" rx="26" stroke="#9B6584"/>
+            <text class="tag-name" x="-15" y="1">궁동</text>
+            <circle class="tag-dot" cx="55" cy="0" r="16" fill="#875B75"/>
+            <text class="tag-count" id="cnt-gungdong" x="55" y="1">5</text>
+          </g>
+        </g>
+        <g class="hood" id="hood-bongmyeong" data-hood="bongmyeong" role="button" tabindex="0" aria-label="봉명동, 5곳, 눌러서 확대">
+          <path class="hood-main" d="M 491.0 1233.6 C 492.7 1255.3 480.4 1281.2 462.7 1301.9 C 444.9 1322.5 412.9 1343.8 384.7 1357.3 C 356.5 1370.8 325.0 1382.2 293.4 1383.0 C 261.9 1383.7 225.8 1369.0 195.4 1361.7 C 164.9 1354.3 131.2 1355.3 110.7 1338.9 C 90.2 1322.6 78.1 1287.4 72.4 1263.4 C 66.8 1239.4 69.7 1216.1 76.6 1194.9 C 83.6 1173.6 94.2 1151.6 114.1 1135.9 C 134.0 1120.1 165.3 1109.3 195.9 1100.4 C 226.5 1091.5 265.4 1081.7 297.9 1082.7 C 330.3 1083.8 364.7 1091.8 390.5 1106.7 C 416.3 1121.6 436.0 1150.9 452.7 1172.1 C 469.5 1193.2 489.3 1212.0 491.0 1233.6 Z" fill="url(#gh-bongmyeong)" stroke="#BF6F3D" stroke-width="3.6" filter="url(#blobShadow)"/>
+          <g clip-path="url(#clip-bongmyeong)">
+            <g fill="none" stroke="#FFFCF2" stroke-width="9" stroke-linecap="round" opacity="0.8"><path d="M 58 1142 Q 285 1167 486 1132"/><path d="M 58 1361 Q 287 1348 486 1336"/><path d="M 271 1081 Q 299 1248 274 1383"/></g>
+            <g fill="#B06438" opacity="0.34"><rect x="-12" y="-8" width="25" height="17" rx="2.5" transform="translate(311 1324) rotate(-0)"/><rect x="-14" y="-9" width="28" height="18" rx="2.5" transform="translate(170 1298) rotate(0)"/><rect x="-12" y="-7" width="23" height="13" rx="2.5" transform="translate(350 1291) rotate(2)"/><rect x="-12" y="-10" width="25" height="21" rx="2.5" transform="translate(133 1132) rotate(10)"/><rect x="-15" y="-11" width="29" height="21" rx="2.5" transform="translate(310 1167) rotate(-1)"/><rect x="-12" y="-8" width="24" height="16" rx="2.5" transform="translate(337 1221) rotate(4)"/><rect x="-19" y="-9" width="37" height="18" rx="2.5" transform="translate(167 1266) rotate(10)"/><rect x="-16" y="-8" width="31" height="15" rx="2.5" transform="translate(416 1311) rotate(-2)"/><rect x="-15" y="-11" width="31" height="22" rx="2.5" transform="translate(377 1265) rotate(10)"/><rect x="-12" y="-11" width="24" height="23" rx="2.5" transform="translate(244 1320) rotate(8)"/></g>
+            <g opacity="0.85">['<use href="#tree" transform="translate(164 1179) scale(1.08)"/>', '<use href="#tree" transform="translate(420 1258) scale(1.12)"/>', '<use href="#tree" transform="translate(168 1180) scale(1.16)"/>', '<use href="#tree" transform="translate(139 1262) scale(1.15)"/>']</g>
+            <rect x="62" y="1084" width="420" height="296" fill="url(#paperDots)" opacity="0.4"/>
+          </g>
+          <path d="M 453.7 1235.8 C 455.6 1255.4 451.0 1277.7 437.6 1294.8 C 424.3 1312.0 398.6 1327.1 373.7 1338.7 C 348.7 1350.4 316.4 1362.2 287.7 1364.8 C 259.0 1367.4 226.0 1361.4 201.6 1354.3 C 177.2 1347.2 159.4 1336.1 141.4 1322.3 C 123.4 1308.5 102.1 1289.5 93.6 1271.3 C 85.2 1253.1 83.8 1231.7 90.8 1213.0 C 97.8 1194.4 115.7 1175.2 135.4 1159.6 C 155.1 1144.1 182.6 1127.2 209.0 1119.6 C 235.5 1112.0 266.1 1111.4 294.1 1114.0 C 322.0 1116.7 354.6 1124.9 376.6 1135.4 C 398.7 1146.0 413.5 1160.6 426.4 1177.4 C 439.2 1194.1 451.8 1216.3 453.7 1235.8 Z" fill="none" stroke="#FFFDF6" stroke-width="1.8" opacity="0.4" stroke-dasharray="11 10" stroke-linecap="round"/>
+          <g class="hood-tag" id="tag-bongmyeong" transform="translate(272 1418)">
+            <rect class="tag-bg" x="-86" y="-26" width="172" height="52" rx="26" stroke="#BF6F3D"/>
+            <text class="tag-name" x="-15" y="1">봉명동</text>
+            <circle class="tag-dot" cx="55" cy="0" r="16" fill="#B06438"/>
+            <text class="tag-count" id="cnt-bongmyeong" x="55" y="1">5</text>
+          </g>
+        </g>
+        </g>
+
+        <g id="pins"></g>
+      </svg>
+
+      <div class="hint" id="hint">동네를 눌러 들어가 보세요</div>
+      <div class="strip" id="strip"></div>
+    </div>
+
+    <aside class="sidebar" aria-label="가게 목록">
+      <div class="sidebar-hd">
+        <h2>가게 목록</h2>
+        <span>누르면 지도에 표시돼요</span>
+      </div>
+      <div class="sidebar-list" id="sidebarList"></div>
+      <div class="sidebar-empty" id="sidebarEmpty" style="display:none">조건에 맞는 곳이 없어요</div>
+    </aside>
+  </div>
+
+  <nav class="controls" aria-label="목록 필터">
+    <div class="c-row1">
+      <div class="tabs" id="tabs" role="tablist" aria-label="맛집 술집">
+        <span class="pill" id="tabPill" aria-hidden="true"></span>
+        <button type="button" data-type="all" role="tab" aria-selected="true">전체 <em>20</em></button>
+        <button type="button" data-type="맛집" role="tab" aria-selected="false">맛집 <em>12</em></button>
+        <button type="button" data-type="술집" role="tab" aria-selected="false">술집 <em>8</em></button>
+      </div>
+      <button type="button" class="sound" id="soundBtn" data-on="false" aria-pressed="false"></button>
+    </div>
+    <div class="chips" id="chips" aria-label="음식 종류로 거르기"></div>
+  </nav>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="가게 정보" tabindex="-1">
+  <div class="sheet-scroll" id="sheetScroll"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="venue-data">{"checkedAt":"2026.12.01","canvas":{"w":1000,"h":1480},"buckets":[{"key":"hansik","label":"한식","color":"#E8853D"},{"key":"ilsik","label":"중식/일식","color":"#D9536F"},{"key":"yangsik","label":"양식","color":"#D9A227"},{"key":"gogi","label":"고기","color":"#9E5B3C"},{"key":"izakaya","label":"이자카야/바","color":"#7B6BB0"},{"key":"pocha","label":"포차/막걸리","color":"#5E9C72"}],"hoods":[{"id":"gwanpyeong","name":"관평동","en":"Gwanpyeong-dong","vibe":"대덕테크노밸리 배후 주거지. 관들1~5길 골목에 직장인 점심집과 퇴근 후 와인·막걸리·고기집이 촘촘하다.","cx":660,"cy":300,"rx":228,"ry":152},{"id":"jukdong","name":"죽동","en":"Juk-dong","vibe":"충남대 서문과 죽동 먹자골목. 초밥·양식 같은 제대로 된 한 끼와 조용한 이자카야가 공존하는 동네.","cx":238,"cy":716,"rx":206,"ry":150},{"id":"gungdong","name":"궁동","en":"Gung-dong","vibe":"충남대 정문 앞 학생 상권. 가성비 돈까스·덮밥·닭갈비와 골목 사케바가 밤늦게까지 이어진다.","cx":524,"cy":966,"rx":186,"ry":136},{"id":"bongmyeong","name":"봉명동","en":"Bongmyeong-dong","vibe":"유성온천역과 우산거리 먹자골목. 숯불 고기·닭갈비·24시간 해장국과 새벽까지 여는 이자카야가 밀집한 유성의 중심 번화가.","cx":272,"cy":1232,"rx":210,"ry":148}],"venues":[{"id":"bongmyeong-hoyeonjae","name":"숯불닭구이 호연재 봉명동본점","short":"호연재","type":"맛집","hood":"봉명동","hoodId":"bongmyeong","bucket":"gogi","bucketLabel":"고기","color":"#9E5B3C","subShort":"닭갈비·숯불구이","desc":"30시간 숙성한 양념 닭다리살 '화계살'을 참숯에 지글지글 구워내고 얼큰한 해물순두부를 곁들이는, 유성온천 골목의 닭갈비 명가.","menus":[{"name":"반근 화계살(양념닭갈비)","price":"13,000원"},{"name":"반근 숯불닭갈비","price":"13,000원"},{"name":"의성 마늘 갈비살(닭목살)","price":"14,000원"},{"name":"어복쟁반 해물순두부 찌개","price":"7,000원"},{"name":"방앗간 들기름 막국수","price":"7,500원"}],"price":"1인 13,000~20,000원","hours":"매일 11:30~22:30 (라스트오더 21:30)","closed":"없음","phone":"010-3038-4212","addr":"대전 유성구 온천북로33번길 35-5 1층 104호","addrJib":"대전 유성구 봉명동 623-3","ratingValue":4.87,"ratingSource":"네이버 플레이스","reviews":5191,"img":"assets/venue_01.jpg","thumb":"assets/thumb_01.jpg","naver":"https://m.place.naver.com/restaurant/1577788334/home","kakao":"https://map.kakao.com/?q=%EC%88%AF%EB%B6%88%EB%8B%AD%EA%B5%AC%EC%9D%B4%20%ED%98%B8%EC%97%B0%EC%9E%AC%20%EB%B4%89%EB%AA%85%EB%8F%99%EB%B3%B8%EC%A0%90","x":326.6,"y":1155.0,"signature":"반근 화계살 13,000원"},{"id":"bongmyeong-bakbongmyeong","name":"박봉명생갈비","short":"박봉명생갈비","type":"맛집","hood":"봉명동","hoodId":"bongmyeong","bucket":"gogi","bucketLabel":"고기","color":"#9E5B3C","subShort":"생갈비 소금구이","desc":"국내산 한돈 생갈비를 굵은소금만 뿌려 참숯에 구워 목장갑 끼고 뜯어 먹는, 봉명동 뒷골목 노포 감성 고깃집.","menus":[{"name":"생갈비소금구이 250g(국내산 한돈, 3인분부터)","price":"16,000원"},{"name":"김치찌개 / 된장찌개","price":"3,000원"},{"name":"짜파(짜파게티+계란후라이)","price":"5,000원"},{"name":"물냉면 / 비빔냉면","price":"7,000원"}],"price":"1인 16,000~20,000원","hours":"매일 17:00~23:30(네이버 등록 기준, 재료 소진 시 조기 마감)","closed":"없음","phone":"042-825-9209","addr":"대전 유성구 온천북로33번길 35-17 나이스펠리스 103, 104호","addrJib":"대전 유성구 봉명동 624-2","ratingValue":4.91,"ratingSource":"네이버 플레이스(2026-10 조회)","reviews":1285,"img":"assets/venue_02.jpg","thumb":"assets/thumb_02.jpg","naver":"https://map.naver.com/p/search/%EB%B0%95%EB%B4%89%EB%AA%85%EC%83%9D%EA%B0%88%EB%B9%84","kakao":"http://place.map.kakao.com/1109841061","x":204.8,"y":1128.4,"signature":"생갈비소금구이 250g 16,000원"},{"id":"bongmyeong-taepyeong","name":"원조태평소국밥 유성본점","short":"원조태평소국밥","type":"맛집","hood":"봉명동","hoodId":"bongmyeong","bucket":"hansik","bucketLabel":"한식","color":"#E8853D","subShort":"소국밥·내장탕","desc":"24시간 문을 여는 진한 소뼈 국물에 얇게 찢은 소고기가 수북한 소국밥, 새벽 해장까지 책임지는 유성의 터줏대감.","menus":[{"name":"소국밥(밥 말아 나옴)","price":"9,500원"},{"name":"따로국밥","price":"10,000원"},{"name":"특내장탕","price":"11,500원"},{"name":"한우육사시미 100g","price":"12,800원"},{"name":"소머리수육","price":"21,500원"}],"price":"1인 9,500~13,000원","hours":"24시간 연중무휴(별관 08:30~01:20)","closed":"없음","phone":"042-525-5820","addr":"대전 유성구 온천동로65번길 50","addrJib":"대전 유성구 봉명동 682-2","ratingValue":4.5,"ratingSource":"구글맵","reviews":1994,"img":"assets/venue_03.jpg","thumb":"assets/thumb_03.jpg","naver":"https://map.naver.com/p/search/%EC%9B%90%EC%A1%B0%ED%83%9C%ED%8F%89%EC%86%8C%EA%B5%AD%EB%B0%A5%20%EC%9C%A0%EC%84%B1%EB%B3%B8%EC%A0%90","kakao":"http://place.map.kakao.com/200882001","x":423.2,"y":1291.2,"signature":"소국밥 9,500원"},{"id":"bongmyeong-haitteo","name":"하이또","short":"하이또","type":"술집","hood":"봉명동","hoodId":"bongmyeong","bucket":"izakaya","bucketLabel":"이자카야/바","color":"#7B6BB0","subShort":"이자카야","desc":"숯불 야키토리 6종과 칼칼한 김치어묵전골을 기린 생맥주와 함께, 파란 네온 불빛 아래 새벽 3시까지 이어지는 봉명동 이자카야.","menus":[{"name":"숯불야키토리 6종(허벅지살·츠쿠네·껍질·날개·안심·염통)","price":"23,900원"},{"name":"칼칼김치어묵전골","price":"14,900원"},{"name":"하이또(시그니처 하이볼)","price":"9,900원"},{"name":"기린 생맥주","price":"5,000원대"}],"price":"1인 20,000~30,000원","hours":"18:00~03:00","closed":"월요일","phone":"0507-1394-6546","addr":"대전 유성구 온천북로13번길 32 103호","addrJib":"대전 유성구 봉명동 619-2","ratingValue":4.8,"ratingSource":"구글맵(리뷰 소수)·다이닝코드","reviews":4,"img":"assets/venue_04.jpg","thumb":"assets/thumb_04.jpg","naver":"https://map.naver.com/p/search/%ED%95%98%EC%9D%B4%EB%98%90","kakao":"http://place.map.kakao.com/2059543668","x":120.8,"y":1169.8,"signature":"숯불야키토리 6종 23,900원"},{"id":"bongmyeong-1984","name":"1984술마시는작업실 봉명점","short":"1984작업실","type":"술집","hood":"봉명동","hoodId":"bongmyeong","bucket":"izakaya","bucketLabel":"이자카야/바","color":"#7B6BB0","subShort":"다이닝펍","desc":"샹들리에와 와인병 벽, 넓은 창으로 이어지는 2층 공간에서 BBQ 플래터와 화덕 피자를 나눠 먹는 늦은 밤의 작업실.","menus":[{"name":"BBQ플래터(부채살·닭·소시지·새우·구운야채·샐러드)","price":"43,000원"},{"name":"루꼴라 피자 / 마르게리따 피자","price":"18,000원"},{"name":"과일치즈 샐러드","price":"14,000원"},{"name":"리얼 까르보나라","price":"14,500원"}],"price":"1인 25,000~40,000원","hours":"16:00~04:00(네이버 기준, 금·토는 06:00까지 운영한 사례 있음)","closed":"없음","phone":"0507-1323-7940","addr":"대전 유성구 문화원로 98 1, 2층","addrJib":"대전 유성구 봉명동 621-4","ratingValue":null,"ratingSource":"네이버 플레이스","reviews":2676,"img":"assets/venue_05.jpg","thumb":"assets/thumb_05.jpg","naver":"https://m.place.naver.com/restaurant/1983942971/home","kakao":"https://map.kakao.com/?q=1984%EC%88%A0%EB%A7%88%EC%8B%9C%EB%8A%94%EC%9E%91%EC%97%85%EC%8B%A4%20%EB%B4%89%EB%AA%85%EC%A0%90","x":276.2,"y":1249.8,"signature":"BBQ플래터 43,000원"},{"id":"gwanpyeong-yongja1","name":"용자1제면소 관평점","short":"용자1제면소","type":"맛집","hood":"관평동","hoodId":"gwanpyeong","bucket":"hansik","bucketLabel":"한식","color":"#E8853D","subShort":"칼국수·만두","desc":"국산콩 100% 콩칼국수와 두툼한 만두를 내는, 테크노밸리 직장인들이 점심에 몰리는 골목 국수집.","menus":[{"name":"칼국수","price":"9,000원"},{"name":"콩칼국수(국산콩 100%)","price":"10,000원"},{"name":"칼만두국","price":"10,000원"},{"name":"찐만두","price":"9,000원"}],"price":"1인 9,000~10,000원","hours":"월~토 11:00~20:00","closed":"일요일","phone":"042-935-8570","addr":"대전 유성구 관들1길 8-1 1층","addrJib":"대전 유성구 관평동 857","ratingValue":4.7,"ratingSource":"구글맵","reviews":117,"img":"assets/venue_06.jpg","thumb":"assets/thumb_06.jpg","naver":"https://map.naver.com/p/search/%EC%9A%A9%EC%9E%901%EC%A0%9C%EB%A9%B4%EC%86%8C%20%EA%B4%80%ED%8F%89%EC%A0%90","kakao":"https://map.kakao.com/?q=%EC%9A%A9%EC%9E%901%EC%A0%9C%EB%A9%B4%EC%86%8C%20%EA%B4%80%ED%8F%89%EC%A0%90","x":500.4,"y":300.0,"signature":"칼국수 9,000원"},{"id":"gwanpyeong-goban","name":"고반식당 대전관평점","short":"고반식당","type":"맛집","hood":"관평동","hoodId":"gwanpyeong","bucket":"gogi","bucketLabel":"고기","color":"#9E5B3C","subShort":"돼지고기구이","desc":"숙성 생삼겹과 껍데기, 모둠 한판을 숯불에 구워 소주 한잔 곁들이는 관평동 대표 고깃집.","menus":[{"name":"숙성 생삼겹살 150g","price":"17,000~18,000원"},{"name":"껍데기(고기 2인분 이상 주문 시)","price":"10,000~11,000원"},{"name":"근본 모둠 한판 450g(삼겹2+목살1)","price":"49,000~52,000원"},{"name":"평일 점심특선(고기+찌개/냉면, 1인)","price":"18,000~19,000원"}],"price":"1인 18,000~25,000원","hours":"매일 11:30~23:00 (평일 점심 11:30~15:00)","closed":"없음","phone":"042-931-2197","addr":"대전 유성구 관평2로 7-3 1층","addrJib":"","ratingValue":null,"ratingSource":"네이버 플레이스","reviews":2484,"img":"assets/venue_07.jpg","thumb":"assets/thumb_07.jpg","naver":"https://m.place.naver.com/restaurant/1345598549/home","kakao":"https://map.kakao.com/?q=%EA%B3%A0%EB%B0%98%EC%8B%9D%EB%8B%B9%20%EB%8C%80%EC%A0%84%EA%B4%80%ED%8F%89%EC%A0%90","x":623.5,"y":216.4,"signature":"숙성 생삼겹살 150g 17,000~18,000원"},{"id":"gwanpyeong-choi","name":"초이다이닝 대전관평점","short":"초이다이닝","type":"맛집","hood":"관평동","hoodId":"gwanpyeong","bucket":"ilsik","bucketLabel":"중식/일식","color":"#D9536F","subShort":"후토마끼·돈카츠","desc":"숙성 연어 후토마끼와 뼈째 튀긴 돈카츠, 사르르 끓는 스프카레를 한 상에 차리는 관평동 인기 일식당.","menus":[{"name":"초이 뼈돈카츠","price":"16,500원"},{"name":"숙성 연어 후토마끼(10P/5P)","price":"14,900원"},{"name":"연어냉소바","price":"14,900원"},{"name":"스프카레 한상","price":"15,000원"},{"name":"마제소바","price":"13,000원"}],"price":"1인 13,000~17,000원","hours":"매일 11:00~21:00 (브레이크타임 15:00~17:00)","closed":"없음","phone":"0507-1374-5348","addr":"대전 유성구 관들4길 20 1층","addrJib":"대전 유성구 관평동 1152","ratingValue":4.92,"ratingSource":"네이버 플레이스","reviews":2149,"img":"assets/venue_08.jpg","thumb":"assets/thumb_08.jpg","naver":"https://m.place.naver.com/restaurant/2051015316/home","kakao":"https://map.kakao.com/?q=%EC%B4%88%EC%9D%B4%EB%8B%A4%EC%9D%B4%EB%8B%9D%20%EB%8C%80%EC%A0%84%EA%B4%80%ED%8F%89%EC%A0%90","x":801.4,"y":351.7,"signature":"초이 뼈돈카츠 16,500원"},{"id":"gwanpyeong-55wine","name":"55와인포차 테크노밸리","short":"55와인포차","type":"술집","hood":"관평동","hoodId":"gwanpyeong","bucket":"izakaya","bucketLabel":"이자카야/바","color":"#7B6BB0","subShort":"와인바","desc":"촛불 켜진 어두운 테이블에 100여 종 와인을 19,000원부터, 감바스와 꿀대구를 곁들이는 관평동 데이트 와인바.","menus":[{"name":"감바스 알아히오","price":"23,000원"},{"name":"바르셀로나 꿀대구","price":"23,000원"},{"name":"마르게리따 피자","price":"19,000원"},{"name":"와인(100여 종, 병)","price":"19,000원부터"},{"name":"안창살 스테이크","price":"33,000원"}],"price":"1인 25,000~40,000원","hours":"월~토 17:30~01:00 (라스트오더 00:00)","closed":"일요일","phone":"0507-1328-1636","addr":"대전 유성구 관들3길 15-2 1층","addrJib":"","ratingValue":4.5,"ratingSource":"구글맵","reviews":89,"img":"assets/venue_09.jpg","thumb":"assets/thumb_09.jpg","naver":"https://map.naver.com/p/search/55%EC%99%80%EC%9D%B8%ED%8F%AC%EC%B0%A8%20%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC","kakao":"http://place.map.kakao.com/1220516253","x":577.9,"y":379.0,"signature":"감바스 알아히오 23,000원"},{"id":"gwanpyeong-neurin","name":"느린마을양조장 대전관평점","short":"느린마을양조장","type":"술집","hood":"관평동","hoodId":"gwanpyeong","bucket":"pocha","bucketLabel":"포차/막걸리","color":"#5E9C72","subShort":"막걸리 요리주점","desc":"느린마을 막걸리 무한리필과 바삭한 모둠전, 보글보글 수육을 시골 양조장 분위기에서 즐기는 관평동 술집.","menus":[{"name":"느린마을막걸리 무한리필(2시간)","price":"12,000원"},{"name":"느린마을막걸리 1L","price":"10,000원"},{"name":"모둠전","price":"28,000원"},{"name":"느린마을 수육(중)","price":"27,000원"},{"name":"철판 LA갈비 구이","price":"29,000원"}],"price":"1인 20,000~30,000원","hours":"월~토 17:00~24:00 (라스트오더 23:00)","closed":"일요일","phone":"0507-1310-5328","addr":"대전 유성구 관들3길 37 1층","addrJib":"","ratingValue":null,"ratingSource":"네이버 플레이스","reviews":436,"img":"assets/venue_10.jpg","thumb":"assets/thumb_10.jpg","naver":"https://m.place.naver.com/restaurant/2018141105/home","kakao":"https://map.kakao.com/?q=%EB%8A%90%EB%A6%B0%EB%A7%88%EC%9D%84%EC%96%91%EC%A1%B0%EC%9E%A5%20%EB%8C%80%EC%A0%84%EA%B4%80%ED%8F%89%EC%A0%90","x":682.8,"y":403.4,"signature":"느린마을막걸리 무한리필 12,000원"},{"id":"jukdong-ando","name":"안도스시","short":"안도스시","type":"맛집","hood":"죽동","hoodId":"jukdong","bucket":"ilsik","bucketLabel":"중식/일식","color":"#D9536F","subShort":"초밥","desc":"23년 경력 셰프가 제철 생선을 숙성해 쥐어내는 12피스 초밥에 알탕까지, 죽동에서 가장 붐비는 스시야.","menus":[{"name":"점심특선(12P + 알탕/소바 택1)","price":"29,000원"},{"name":"스탠다드 초밥세트(12P + 식사)","price":"32,000원"},{"name":"프리미엄 초밥세트(12P)","price":"37,000원"},{"name":"벨류프리미엄(사시미4P+초밥12P+식사+후식)","price":"44,000원"}],"price":"1인 29,000~45,000원","hours":"매일 11:30~21:30 (브레이크 14:30~17:00, 라스트오더 20:30)","closed":"없음","phone":"0507-1416-0972","addr":"대전 유성구 죽동로279번길 5-28 1층 101호","addrJib":"대전 유성구 죽동 721-1","ratingValue":4.69,"ratingSource":"네이버 플레이스","reviews":3409,"img":"assets/venue_11.jpg","thumb":"assets/thumb_11.jpg","naver":"https://m.place.naver.com/restaurant/443989727/home","kakao":"http://place.map.kakao.com/1168059824","x":291.6,"y":641.0,"signature":"점심특선 29,000원"},{"id":"jukdong-yuseongbulbaek","name":"유성불백","short":"유성불백","type":"맛집","hood":"죽동","hoodId":"jukdong","bucket":"hansik","bucketLabel":"한식","color":"#E8853D","subShort":"숯불불고기 백반","desc":"참숯 석쇠 불고기와 돼지고기 듬뿍 김치찌개, 공기밥까지 12,000원에 차려지는 죽동 직장인들의 점심 성지.","menus":[{"name":"유성불백(참숯 석쇠 돼지불고기 + 김치찌개 + 공기밥)","price":"12,000원"},{"name":"계란말이","price":"8,000원"},{"name":"속초 명태회무침","price":"7,000원"},{"name":"불고기 추가","price":"7,000원"}],"price":"1인 12,000~15,000원","hours":"월~토 11:00~21:00 (브레이크 15:00~17:00, 라스트오더 20:30)","closed":"일요일","phone":"042-824-9862","addr":"대전 유성구 죽동로242번길 8-12","addrJib":"대전 유성구 죽동 734-5","ratingValue":4.2,"ratingSource":"구글맵","reviews":926,"img":"assets/venue_12.jpg","thumb":"assets/thumb_12.jpg","naver":"https://map.naver.com/p/search/%EC%9C%A0%EC%84%B1%EB%B6%88%EB%B0%B1","kakao":"http://place.map.kakao.com/1406103773","x":180.3,"y":605.0,"signature":"유성불백 12,000원"},{"id":"jukdong-lacasa","name":"라까사","short":"라까사","type":"맛집","hood":"죽동","hoodId":"jukdong","bucket":"yangsik","bucketLabel":"양식","color":"#D9A227","subShort":"화덕피자·파스타","desc":"화덕에서 갓 꺼낸 쫄깃한 나폴리 피자와 바지락이 수북한 봉골레, 소개팅 장소로도 손색없는 죽동의 작은 레스토랑.","menus":[{"name":"마리나라 피자(나폴리 정통, 치즈 없음)","price":"17,900원"},{"name":"봉골레 파스타","price":"23,900원"},{"name":"살치살 스테이크","price":"39,900원"},{"name":"베이컨 버섯 크림 리조또","price":"24,900원"},{"name":"고르곤졸라 / 까르네 (반반 가능)","price":"17,900~20,900원"}],"price":"1인 25,000~40,000원","hours":"월·화·목~토 11:30~22:00 (브레이크 15:00~17:00, 라스트오더 21:00)","closed":"수·일요일(변동 가능)","phone":"0507-1329-7160","addr":"대전 유성구 죽동로280번길 56 1층","addrJib":"대전 유성구 죽동 716-6","ratingValue":4.8,"ratingSource":"구글맵","reviews":30,"img":"assets/venue_13.jpg","thumb":"assets/thumb_13.jpg","naver":"https://map.naver.com/p/entry/place/1119967701","kakao":"http://place.map.kakao.com/1820557244","x":93.8,"y":755.0,"signature":"마리나라 피자 17,900원"},{"id":"jukdong-dokudoku","name":"도쿠도쿠 대전본점","short":"도쿠도쿠","type":"술집","hood":"죽동","hoodId":"jukdong","bucket":"izakaya","bucketLabel":"이자카야/바","color":"#7B6BB0","subShort":"이자카야·야키토리","desc":"숯불에 구운 추천꼬지 6종과 스지오뎅탕을 조용한 목재 인테리어에서 즐기는 죽동의 정통 이자카야.","menus":[{"name":"추천꼬지 6종(랜덤)","price":"19,000원"},{"name":"연어사시미","price":"22,000원"},{"name":"스지오뎅탕","price":"22,000원"},{"name":"나가사키 짬뽕탕","price":"22,000원"},{"name":"크림치즈도후(두부)+바게트","price":"12,000원"}],"price":"1인 20,000~30,000원","hours":"월~토 17:00~01:00","closed":"일요일","phone":"042-823-5888","addr":"대전 유성구 죽동로279번길 71-17","addrJib":"","ratingValue":4.6,"ratingSource":"구글맵","reviews":29,"img":"assets/venue_14.jpg","thumb":"assets/thumb_14.jpg","naver":"https://map.naver.com/p/search/%EB%8F%84%EC%BF%A0%EB%8F%84%EC%BF%A0%20%EB%8C%80%EC%A0%84%EB%B3%B8%EC%A0%90","kakao":"http://place.map.kakao.com/348450514","x":386.3,"y":692.0,"signature":"추천꼬지 6종 19,000원"},{"id":"jukdong-malt","name":"더몰트하우스 대전죽동점","short":"더몰트하우스","type":"술집","hood":"죽동","hoodId":"jukdong","bucket":"izakaya","bucketLabel":"이자카야/바","color":"#7B6BB0","subShort":"위스키 다이닝펍","desc":"꽃등심 스테이크와 트러플 파스타에 10여 종 생맥주와 위스키를 곁들이는 죽동의 프리미엄 다이닝펍.","menus":[{"name":"꽃등심 스테이크 240g / 안심·살치살 스테이크","price":"59,000원"},{"name":"까르보나라 크림 스파게티","price":"19,000원"},{"name":"마르게리따 피자","price":"24,000원"},{"name":"런치 PRIMO A SET","price":"59,000원"},{"name":"위스키·생맥주 10여 종(변동가)","price":"변동가"}],"price":"1인 30,000~60,000원","hours":"매일 11:00~23:00 (브레이크 15:00~17:00, 라스트오더 22:30)","closed":"없음","phone":"0507-1355-7061","addr":"대전 유성구 죽동로297번길 11 1층","addrJib":"","ratingValue":4.75,"ratingSource":"네이버 플레이스","reviews":3387,"img":"assets/venue_15.jpg","thumb":"assets/thumb_15.jpg","naver":"https://m.place.naver.com/restaurant/1151134853/home","kakao":"https://map.kakao.com/?q=%EB%8D%94%EB%AA%B0%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EB%8C%80%EC%A0%84%EC%A3%BD%EB%8F%99%EC%A0%90","x":246.2,"y":821.0,"signature":"꽃등심 스테이크 240g / 안심·살치살 스테이크 59,000원"},{"id":"gungdong-byeoldal","name":"별리달리 별달돈까스 궁동점","short":"별달돈까스","type":"맛집","hood":"궁동","hoodId":"gungdong","bucket":"ilsik","bucketLabel":"중식/일식","color":"#D9536F","subShort":"돈까스·우동","desc":"바삭한 옛날돈까스에 김치볶음밥·장칼국수를 얹어 푸짐하게 내는, 충남대 앞 20년 단골 돈까스집.","menus":[{"name":"한식대가 김치볶음밥 + 경양식 돈까스","price":"12,200원"},{"name":"한식대가 장칼국수 + 옛날돈까스","price":"12,200원"},{"name":"바삭 어묵우동 + 옛날돈까스","price":"12,200원"},{"name":"단품 돈까스","price":"9,500원부터"}],"price":"1인 9,500~13,500원","hours":"매일 11:00~22:00","closed":"없음","phone":"","addr":"대전 유성구 궁동로18번길 45","addrJib":"","ratingValue":4.5,"ratingSource":"구글맵","reviews":677,"img":"assets/venue_16.jpg","thumb":"assets/thumb_16.jpg","naver":"https://map.naver.com/p/search/%EB%B3%84%EB%A6%AC%EB%8B%AC%EB%A6%AC%20%EB%B3%84%EB%8B%AC%EB%8F%88%EA%B9%8C%EC%8A%A4%20%EA%B6%81%EB%8F%99%EC%A0%90","kakao":"http://place.map.kakao.com/13308761","x":401.2,"y":895.3,"signature":"한식대가 김치볶음밥 + 경양식 돈까스 12,200원"},{"id":"gungdong-mine","name":"마인네 하우스","short":"마인네하우스","type":"맛집","hood":"궁동","hoodId":"gungdong","bucket":"ilsik","bucketLabel":"중식/일식","color":"#D9536F","subShort":"데리야끼 덮밥","desc":"달콤짭짤한 치즈닭데리야끼 덮밥과 오리 데리야끼를 아늑한 2층집에서 내는 궁동 학생들의 단골집.","menus":[{"name":"치즈닭데리야끼","price":"7,500원"},{"name":"치즈돼지데리야끼","price":"8,000원"},{"name":"오리데리야끼 반마리","price":"21,000원"}],"price":"1인 7,500~15,000원","hours":"월~토 10:00~22:00 / 일 11:00~22:00","closed":"없음","phone":"","addr":"대전 유성구 대학로145번길 25 1층","addrJib":"","ratingValue":4.6,"ratingSource":"구글맵","reviews":100,"img":"assets/venue_17.jpg","thumb":"assets/thumb_17.jpg","naver":"https://map.naver.com/p/search/%EB%A7%88%EC%9D%B8%EB%84%A4%20%ED%95%98%EC%9A%B0%EC%8A%A4","kakao":"http://place.map.kakao.com/18959929","x":505.4,"y":865.4,"signature":"치즈닭데리야끼 7,500원"},{"id":"gungdong-dengdeng","name":"뎅뎅뎅 연어와 덮밥 라멘 궁동본점","short":"뎅뎅뎅","type":"맛집","hood":"궁동","hoodId":"gungdong","bucket":"ilsik","bucketLabel":"중식/일식","color":"#D9536F","subShort":"연어덮밥·라멘","desc":"숙성 연어가 올라간 덮밥과 진한 라멘을 8,500원부터 내는, 충남대 정문 앞 줄 서는 일식집.","menus":[{"name":"돈테키동(항정살 튀김 덮밥)","price":"8,500원"},{"name":"연어 덮밥","price":"9,000원대"},{"name":"라멘","price":"9,000원대"},{"name":"주류(맥주·하이볼)","price":"3,500원부터"}],"price":"1인 8,500~10,500원","hours":"월~금 11:00~21:00 / 토 11:30~21:00","closed":"일요일","phone":"","addr":"대전 유성구 대학로155번길 32 1층","addrJib":"대전 유성구 궁동 408-13","ratingValue":4.8,"ratingSource":"구글맵","reviews":35,"img":"assets/venue_18.jpg","thumb":"assets/thumb_18.jpg","naver":"https://map.naver.com/p/search/%EB%8E%85%EB%8E%85%EB%8E%85%20%EC%97%B0%EC%96%B4%EC%99%80%20%EB%8D%AE%EB%B0%A5%20%EB%9D%BC%EB%A9%98%20%EA%B6%81%EB%8F%99%EB%B3%B8%EC%A0%90","kakao":"http://place.map.kakao.com/364106838","x":624.4,"y":895.3,"signature":"돈테키동 8,500원"},{"id":"gungdong-basiteu","name":"바시트","short":"바시트","type":"술집","hood":"궁동","hoodId":"gungdong","bucket":"izakaya","bucketLabel":"이자카야/바","color":"#7B6BB0","subShort":"사케 이자카야","desc":"차돌사시미와 무늬오징어, 랍스터찜을 사케와 함께 즐기는 조용하고 격식 있는 궁동 이자카야.","menus":[{"name":"오합(모둠 안주)","price":"59,000원"},{"name":"차돌사시미 & 무늬오징어","price":"52,000원"},{"name":"랍스터찜","price":"52,000원"}],"price":"1인 30,000~60,000원","hours":"월~목·일 17:00~01:00 / 금·토 17:00~02:00","closed":"없음(변동 가능)","phone":"","addr":"대전 유성구 대학로76번길 85 1층 103호","addrJib":"대전 유성구 궁동 497-6","ratingValue":4.9,"ratingSource":"구글맵","reviews":38,"img":"assets/venue_19.jpg","thumb":"assets/thumb_19.jpg","naver":"https://map.naver.com/p/search/%EB%B0%94%EC%8B%9C%ED%8A%B8","kakao":"http://place.map.kakao.com/648636252","x":427.3,"y":1044.9,"signature":"오합 59,000원"},{"id":"gungdong-torino","name":"토리노유메","short":"토리노유메","type":"술집","hood":"궁동","hoodId":"gungdong","bucket":"izakaya","bucketLabel":"이자카야/바","color":"#7B6BB0","subShort":"사케바","desc":"사케 6종 오마카세 17,000원에 마파우동·가니미소 파스타를 곁들이는, 새벽 3시까지 열린 궁동의 작은 사케바.","menus":[{"name":"6종 오마카세(안주 구성)","price":"17,000원"},{"name":"가니미소 파스타","price":"14,000원"},{"name":"마파우동","price":"11,000원"}],"price":"1인 20,000~30,000원","hours":"월~토 18:00~03:00","closed":"일요일","phone":"","addr":"대전 유성구 농대로15번길 22 1층","addrJib":"","ratingValue":4.9,"ratingSource":"구글맵","reviews":20,"img":"assets/venue_20.jpg","thumb":"assets/thumb_20.jpg","naver":"https://map.naver.com/p/search/%ED%86%A0%EB%A6%AC%EB%85%B8%EC%9C%A0%EB%A9%94","kakao":"https://map.kakao.com/?q=%ED%86%A0%EB%A6%AC%EB%85%B8%EC%9C%A0%EB%A9%94","x":657.9,"y":998.6,"signature":"6종 오마카세 17,000원"}]}</script>
+<script>
+/* ===== 대전 유성구 맛집·술집 지도 — app ===== */
+(function () {
+  'use strict';
+
+  var DATA = JSON.parse(document.getElementById('venue-data').textContent);
+  var HOODS = DATA.hoods;
+  var VENUES = DATA.venues;
+  var BUCKETS = DATA.buckets;
+  var CHECKED_AT = DATA.checkedAt;
+  var CANVAS = DATA.canvas || { w: 1000, h: 1480 };
+  var NS = 'http://www.w3.org/2000/svg';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var mapEl = document.getElementById('map');
+  var pinsLayer = document.getElementById('pins');
+  var stripEl = document.getElementById('strip');
+  var hintEl = document.getElementById('hint');
+  var hdrSub = document.getElementById('hdrSub');
+  var backdrop = document.getElementById('backdrop');
+  var sheet = document.getElementById('sheet');
+  var sheetScroll = document.getElementById('sheetScroll');
+  var toastEl = document.getElementById('toast');
+  var sidebarList = document.getElementById('sidebarList');
+  var sidebarEmpty = document.getElementById('sidebarEmpty');
+  var backBtn = document.getElementById('backBtn');
+
+  var state = { hood: null, type: 'all', bucket: null, count: 20 };
+  var view = { x: 0, y: 0, w: 1000, h: 1400 };
+  var animId = 0;
+  var lastFocus = null;
+  var byId = {};
+  VENUES.forEach(function (v) { byId[v.id] = v; });
+  var hoodById = {};
+  HOODS.forEach(function (h) { hoodById[h.id] = h; });
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+  function svgEl(tag, attrs) {
+    var e = document.createElementNS(NS, tag);
+    if (attrs) { for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]); } }
+    return e;
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1700);
+  }
+
+  /* ---------- pins ---------- */
+  var BOWL = 'M-5.6 -1.5 a5.6 5.6 0 0 0 11.2 0 z';
+  var MUG = 'M-4.9 -3.4 h6.7 a1.2 1.2 0 0 1 1.2 1.2 v5.5 a1.2 1.2 0 0 1 -1.2 1.2 h-6.7 a1.2 1.2 0 0 1 -1.2 -1.2 v-5.5 a1.2 1.2 0 0 1 1.2 -1.2 z ' +
+            'M3.4 -2.1 a2.6 2.6 0 0 1 0 5.1 v-1.35 a1.25 1.25 0 0 0 0 -2.4 z';
+  var pinEls = {};
+
+  VENUES.forEach(function (v) {
+    var g = svgEl('g', {
+      'class': 'pin', 'data-id': v.id, role: 'button', tabindex: '0',
+      'aria-label': v.name + ', ' + v.type + ', ' + v.hood
+    });
+    g.setAttribute('transform', 'translate(' + v.x + ' ' + v.y + ')');
+    g.appendChild(svgEl('ellipse', { 'class': 'pin-shade', cx: 0, cy: 4.5, rx: 10, ry: 4 }));
+    g.appendChild(svgEl('circle', { 'class': 'pin-dot', r: 11.5, fill: v.color }));
+    g.appendChild(svgEl('path', { 'class': 'pin-glyph', d: v.type === '맛집' ? BOWL : MUG }));
+    var label = svgEl('text', { 'class': 'pin-label', x: 0, y: 36 });
+    label.textContent = v.short;
+    g.appendChild(label);
+    v._label = label;
+    pinsLayer.appendChild(g);
+    pinEls[v.id] = g;
+  });
+
+  pinsLayer.addEventListener('click', function (e) {
+    var g = e.target.closest ? e.target.closest('.pin') : null;
+    if (!g) return;
+    tapVenue(g.getAttribute('data-id'));
+  });
+  pinsLayer.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var g = e.target.closest ? e.target.closest('.pin') : null;
+    if (!g) return;
+    e.preventDefault();
+    tapVenue(g.getAttribute('data-id'));
+  });
+
+  /* ---------- hood interactions ---------- */
+  var hoodEls = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.hood'), function (g) {
+    var id = g.getAttribute('data-hood');
+    hoodEls[id] = g;
+    g.addEventListener('click', function () { zoomTo(id); });
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoomTo(id); }
+    });
+  });
+
+  /* ---------- view / zoom ---------- */
+  function mapSize() {
+    var r = mapEl.getBoundingClientRect();
+    return { w: Math.max(1, r.width), h: Math.max(1, r.height) };
+  }
+  function overviewRect() {
+    return { x: 0, y: 0, w: CANVAS.w, h: CANVAS.h };
+  }
+  function hoodRect(h) {
+    var s = mapSize();
+    var ar = s.w / Math.max(1, s.h);
+    var padX = 1.22, padY = 1.34;
+    var w = h.rx * 2 * padX;
+    var hh = h.ry * 2 * padY;
+    var cy = h.cy + 6;
+    if (ar > w / hh) { w = hh * ar; } else { hh = w / ar; }
+    return { x: h.cx - w / 2, y: cy - hh * 0.52, w: w, h: hh };
+  }
+  function applyView(r) { mapEl.setAttribute('viewBox', r.x + ' ' + r.y + ' ' + r.w + ' ' + r.h); }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function animateView(to, ms, done) {
+    if (animId) cancelAnimationFrame(animId);
+    var from = { x: view.x, y: view.y, w: view.w, h: view.h };
+    if (reduced) {
+      view = { x: to.x, y: to.y, w: to.w, h: to.h };
+      applyView(view);
+      if (done) done();
+      return;
+    }
+    var t0 = 0;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / ms);
+      var e = easeOut(p);
+      view = {
+        x: from.x + (to.x - from.x) * e,
+        y: from.y + (to.y - from.y) * e,
+        w: from.w + (to.w - from.w) * e,
+        h: from.h + (to.h - from.h) * e
+      };
+      applyView(view);
+      if (p < 1) { animId = requestAnimationFrame(step); }
+      else { animId = 0; if (done) done(); }
+    }
+    animId = requestAnimationFrame(step);
+  }
+
+  function labelWidth(txt) { return txt.length * 20.5 + 10; }
+
+  function layoutLabels(rect) {
+    var hood = state.hood ? hoodById[state.hood] : null;
+    if (!hood) return;
+    var items = VENUES.filter(function (v) { return v.hoodId === state.hood; }).map(function (v) {
+      return { v: v, x: v.x, y: v.y, w: labelWidth(v.short), box: null };
+    });
+    var placed = [];
+    var dys = [40, -24, 66, -50, 92];
+    items.sort(function (a, b) { return (a.x - b.x) || (a.y - b.y); });
+    items.forEach(function (it) {
+      var chosen = dys[0];
+      for (var i = 0; i < dys.length; i++) {
+        var dy = dys[i];
+        var cx = Math.min(Math.max(it.x, rect.x + 8 + it.w / 2), rect.x + rect.w - 8 - it.w / 2);
+        var box = { x: cx - it.w / 2, y: it.y + dy - 16, w: it.w, h: 22 };
+        var hit = placed.some(function (p) {
+          return !(box.x + box.w + 6 < p.x || box.x > p.x + p.w + 6 || box.y + box.h + 4 < p.y || box.y > p.y + p.h + 4);
+        });
+        if (!hit) { chosen = dy; it.box = box; it.cx = cx; break; }
+      }
+      if (!it.box) {
+        var cx2 = Math.min(Math.max(it.x, rect.x + 8 + it.w / 2), rect.x + rect.w - 8 - it.w / 2);
+        it.cx = cx2;
+        it.box = { x: cx2 - it.w / 2, y: it.y + chosen - 16, w: it.w, h: 22 };
+      }
+      placed.push(it.box);
+      var lbl = it.v._label;
+      var ty = Math.min(Math.max(it.box.y + 16, rect.y + 26), rect.y + rect.h - 12);
+      lbl.setAttribute('x', it.cx - it.v.x);
+      lbl.setAttribute('y', ty - it.v.y);
+    });
+  }
+
+  function setActiveHood(id) {
+    HOODS.forEach(function (h) {
+      var g = hoodEls[h.id];
+      if (g) g.classList.toggle('active', h.id === id);
+    });
+    VENUES.forEach(function (v) {
+      pinEls[v.id].classList.toggle('show-label', v.hoodId === id);
+    });
+  }
+
+  function renderHeader() {
+    if (state.hood) {
+      var h = hoodById[state.hood];
+      var vibe = h.vibe.split('.')[0];
+      hdrSub.innerHTML = '<span class="hn">' + esc(h.name) + '</span> \u00b7 ' + esc(vibe);
+    } else {
+      hdrSub.innerHTML = '\ubd09\uba85\ub3d9 \u00b7 \uad00\ud3c9\ub3d9 \u00b7 \uc8fd\ub3d9 \u00b7 \uad81\ub3d9 \u00b7 <b>' + (state.count || 0) + '\uacf3</b>';
+    }
+  }
+
+  function zoomTo(id, opts) {
+    var hood = byId && hoodById[id];
+    if (!hood) return;
+    state.hood = id;
+    document.body.classList.add('zoomed');
+    backBtn.classList.add('show');
+    setActiveHood(id);
+    renderHeader();
+    hintEl.classList.add('gone');
+    buildStrip();
+    var rect = hoodRect(hood);
+    layoutLabels(rect);
+    animateView(rect, opts && opts.fast ? 260 : 620);
+    syncHash();
+    Sound.whoosh();
+    if (opts && opts.venue) {
+      setTimeout(function () { openCard(opts.venue); }, opts.fast ? 300 : 680);
+    }
+  }
+
+  function goOverview(fast) {
+    state.hood = null;
+    document.body.classList.remove('zoomed');
+    backBtn.classList.remove('show');
+    setActiveHood(null);
+    renderHeader();
+    var rect = overviewRect();
+    animateView(rect, fast ? 260 : 620);
+    syncHash();
+    Sound.whoosh();
+  }
+
+  function tapVenue(id) {
+    var v = byId[id];
+    if (!v) return;
+    if (state.hood !== v.hoodId) { zoomTo(v.hoodId, { venue: id }); }
+    else { openCard(id); }
+  }
+
+  backBtn.addEventListener('click', function () { goOverview(); });
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      var rect = state.hood ? hoodRect(hoodById[state.hood]) : overviewRect();
+      view = rect; applyView(rect);
+      if (state.hood) layoutLabels(rect);
+    }, 140);
+  });
+
+  /* ---------- filters ---------- */
+  var tabsEl = document.getElementById('tabs');
+  var tabPill = document.getElementById('tabPill');
+  var chipsEl = document.getElementById('chips');
+
+  BUCKETS.forEach(function (b) {
+    var c = el('button', 'chip');
+    c.type = 'button';
+    c.setAttribute('aria-pressed', 'false');
+    c.dataset.bucket = b.key;
+    c.innerHTML = '<i style="background:' + b.color + '"></i>' + esc(b.label) +
+      '<em data-c="' + b.key + '">0</em>';
+    c.addEventListener('click', function () {
+      state.bucket = state.bucket === b.key ? null : b.key;
+      applyFilter();
+      Sound.pop();
+    });
+    chipsEl.appendChild(c);
+  });
+
+  Array.prototype.forEach.call(tabsEl.querySelectorAll('button'), function (btn) {
+    btn.addEventListener('click', function () {
+      state.type = btn.dataset.type;
+      applyFilter();
+      Sound.pop();
+    });
+  });
+
+  function matches(v) {
+    if (state.type !== 'all' && v.type !== state.type) return false;
+    if (state.bucket && v.bucket !== state.bucket) return false;
+    return true;
+  }
+
+  function applyFilter() {
+    var visible = VENUES.filter(matches);
+    var visIds = {};
+    visible.forEach(function (v) { visIds[v.id] = true; });
+    VENUES.forEach(function (v) {
+      var on = !!visIds[v.id];
+      pinEls[v.id].classList.toggle('dim', !on);
+      pinEls[v.id].setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    // tab pill position
+    var idx = state.type === 'all' ? 0 : (state.type === '맛집' ? 1 : 2);
+    tabPill.style.transform = 'translateX(' + (idx * 100) + '%)';
+    Array.prototype.forEach.call(tabsEl.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-selected', b.dataset.type === state.type ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(chipsEl.querySelectorAll('.chip'), function (c) {
+      c.setAttribute('aria-pressed', c.dataset.bucket === state.bucket ? 'true' : 'false');
+    });
+    // counts
+    BUCKETS.forEach(function (b) {
+      var n = visible.filter(function (v) { return v.bucket === b.key; }).length;
+      var t = chipsEl.querySelector('[data-c="' + b.key + '"]');
+      if (t) t.textContent = n;
+    });
+    // hood badges
+    HOODS.forEach(function (h) {
+      var n = visible.filter(function (v) { return v.hoodId === h.id; }).length;
+      var node = document.getElementById('cnt-' + h.id);
+      if (node) node.textContent = n;
+      var blob = document.getElementById('hood-' + h.id);
+      if (blob) blob.classList.toggle('empty', !n);
+    });
+    state.count = visible.length;
+    renderHeader();
+    buildStrip();
+    buildSidebar();
+  }
+
+  /* ---------- strip ---------- */
+  function buildStrip() {
+    if (!state.hood) { stripEl.innerHTML = ''; return; }
+    var items = VENUES.filter(function (v) { return v.hoodId === state.hood && matches(v); });
+    if (!items.length) {
+      stripEl.innerHTML = '<div style="padding:10px 6px;font-size:11.5px;color:#7C6552;' +
+        'background:rgba(255,251,240,.92);border-radius:12px;border:1px solid #E0CDAE">' +
+        '이 동네에는 조건에 맞는 곳이 없어요</div>';
+      return;
+    }
+    stripEl.innerHTML = items.map(function (v) {
+      return '<button class="mini" data-id="' + v.id + '">' +
+        '<img src="' + v.thumb + '" alt="" loading="lazy">' +
+        '<span class="mini-t"><span class="mini-n">' + esc(v.short) + '</span>' +
+        '<span class="mini-c"><i style="background:' + v.color + '"></i>' + esc(v.bucketLabel) + '</span></span></button>';
+    }).join('');
+  }
+  stripEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.mini');
+    if (b) openCard(b.dataset.id);
+  });
+
+  /* ---------- sidebar ---------- */
+  function buildSidebar() {
+    var worn = false;
+    var html = VENUES.map(function (v) {
+      var on = matches(v);
+      if (!on) worn = true;
+      return '<button class="row' + (on ? '' : ' dim') + '" data-id="' + v.id + '">' +
+        '<img src="' + v.thumb + '" alt="" loading="lazy">' +
+        '<span class="row-t"><span class="row-n">' + esc(v.name) + '</span>' +
+        '<span class="row-m"><i style="width:7px;height:7px;border-radius:50%;background:' + v.color + '"></i>' +
+        esc(v.hood) + ' · ' + esc(v.bucketLabel) + (v.ratingValue ? ' · ★ ' + v.ratingValue.toFixed(2) : '') +
+        '</span><span class="row-price">' + esc(v.signature) + '</span></span></button>';
+    }).join('');
+    sidebarList.innerHTML = html;
+    sidebarEmpty.style.display = VENUES.filter(matches).length ? 'none' : 'block';
+  }
+  sidebarList.addEventListener('click', function (e) {
+    var b = e.target.closest('.row');
+    if (b) tapVenue(b.dataset.id);
+  });
+
+  /* ---------- venue card ---------- */
+  function ratingHTML(v) {
+    var r = v.ratingValue;
+    var src = esc(v.ratingSource || '');
+    var cnt = v.reviews ? fmt(v.reviews) + '개' : '';
+    if (r) {
+      return '<span class="star">★ ' + r.toFixed(2) + '</span> <small>' + src + (cnt ? ' · 리뷰 ' + cnt : '') + '</small>';
+    }
+    return (cnt ? '리뷰 ' + cnt : '평점 없음') + ' <small>' + src + '</small>';
+  }
+
+  function openCard(id) {
+    var v = byId[id];
+    if (!v) return;
+    if (state.hood !== v.hoodId) { zoomTo(v.hoodId, { venue: id }); return; }
+    lastFocus = document.activeElement;
+
+    var menus = v.menus.slice(0, 5).map(function (m) {
+      return '<li><span>' + esc(m.name) + '</span><span class="dots"></span><b>' + esc(m.price) + '</b></li>';
+    }).join('');
+
+    var facts = '';
+    facts += '<div class="fact"><span class="k">영업시간</span><span class="v">' + esc(v.hours) + '</span></div>';
+    facts += '<div class="fact"><span class="k">휴무</span><span class="v">' + esc(v.closed || '없음') + '</span></div>';
+    facts += '<div class="fact"><span class="k">가격대</span><span class="v">' + esc(v.price) + '</span></div>';
+    facts += '<div class="fact"><span class="k">평점</span><span class="v">' + ratingHTML(v) + '</span></div>';
+    facts += '<div class="fact"><span class="k">주소</span><span class="v">' + esc(v.addr) +
+      (v.addrJib ? '<small>' + esc(v.addrJib) + '</small>' : '') + '</span></div>';
+    if (v.phone) {
+      facts += '<div class="fact"><span class="k">전화</span><span class="v">' +
+        '<a href="tel:' + esc(v.phone.replace(/[^0-9+]/g, '')) + '" style="color:#8A4A2C;text-decoration:none">' +
+        esc(v.phone) + '</a></span></div>';
+    }
+
+    sheetScroll.innerHTML =
+      '<div class="card-media">' +
+        '<img src="' + v.img + '" alt="' + esc(v.name) + ' 일러스트">' +
+        '<button class="card-close" id="cardClose" aria-label="닫기">✕</button>' +
+        '<span class="card-grip"></span>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<div class="card-top">' +
+          '<h2 class="card-name">' + esc(v.name) + '</h2>' +
+          '<span class="type-badge ' + (v.type === '맛집' ? 'matjip' : 'suljip') + '">' + esc(v.type) + '</span>' +
+        '</div>' +
+        '<p class="card-sub"><span class="hoodname">' + esc(v.hood) + '</span>' +
+          '<span>·</span><span class="cat"><i style="background:' + v.color + '"></i>' +
+          esc(v.bucketLabel) + '</span><span>·</span><span>' + esc(v.subShort) + '</span></p>' +
+        '<p class="card-desc">' + esc(v.desc) + '</p>' +
+        '<div class="menu"><p class="menu-title">대표 메뉴</p><ul style="margin:0;padding:0;list-style:none">' + menus + '</ul></div>' +
+        '<div class="facts">' + facts + '</div>' +
+        '<div class="card-links">' +
+          '<a class="btn-naver" href="' + esc(v.naver) + '" target="_blank" rel="noopener">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 2h20v20H2z" opacity="0"/><path fill="currentColor" d="M4 4h5.2l4.9 7.3V4H20v16h-5.2L9.9 12.7V20H4z"/></svg>네이버 지도</a>' +
+          '<a class="btn-kakao" href="' + esc(v.kakao) + '" target="_blank" rel="noopener">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.3 3 10.3c0 2.5 1.5 4.7 3.8 6.1l-.9 3.3 3.7-2.1c.8.2 1.6.3 2.4.3 5.1 0 9-3.3 9-7.3S17.1 3 12 3z"/></svg>카카오맵</a>' +
+        '</div>' +
+        '<p class="disclaimer">영업시간·휴무는 방문 전 한번 더 확인해 주세요 (' + esc(CHECKED_AT) + ' 기준)</p>' +
+      '</div>';
+
+    sheet.classList.add('show');
+    backdrop.classList.add('show');
+    sheet.setAttribute('aria-hidden', 'false');
+    sheetScroll.scrollTop = 0;
+    document.getElementById('cardClose').addEventListener('click', closeCard);
+    setTimeout(function () { sheet.focus({ preventScroll: true }); }, 30);
+    Sound.chime();
+    syncHash();
+  }
+
+  function closeCard() {
+    sheet.classList.remove('show');
+    backdrop.classList.remove('show');
+    sheet.setAttribute('aria-hidden', 'true');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    syncHash();
+  }
+  backdrop.addEventListener('click', closeCard);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (sheet.classList.contains('show')) closeCard();
+      else if (state.hood) goOverview();
+    }
+  });
+
+  /* ---------- hash sync ---------- */
+  function syncHash() {
+    var h = '';
+    if (state.hood) h = '#/hood/' + state.hood;
+    try {
+      if (h) history.replaceState(null, '', h);
+      else history.replaceState(null, '', location.pathname + location.search);
+    } catch (e) {}
+  }
+  function readHash() {
+    var m = /^#\/(hood|venue)\/(.+)$/.exec(location.hash || '');
+    if (!m) return;
+    if (m[1] === 'venue' && byId[m[2]]) { zoomTo(byId[m[2]].hoodId, { venue: m[2], fast: true }); }
+    else if (m[1] === 'hood' && hoodById[m[2]]) { zoomTo(m[2], { fast: true }); }
+  }
+
+  /* ---------- sound ---------- */
+  var Sound = (function () {
+    var ctx = null, master = null, on = false, ambTimer = null, noiseBuf = null, step = 0;
+    var CHORDS = [
+      [220.00, 277.18, 329.63, 415.30],
+      [185.00, 220.00, 277.18, 329.63],
+      [146.83, 185.00, 220.00, 277.18],
+      [164.81, 220.00, 246.94, 293.66]
+    ];
+    var BELLS = [440, 493.88, 554.37, 659.25];
+
+    function ensure() {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!ctx) {
+        ctx = new AC();
+        master = ctx.createGain();
+        master.gain.value = 0;
+        master.connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended' && ctx.resume) { try { ctx.resume(); } catch (e) {} }
+      return ctx;
+    }
+    function note(freq, t0, dur, type, peak, detune) {
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      var f = ctx.createBiquadFilter();
+      f.type = 'lowpass'; f.frequency.value = 2600; f.Q.value = 0.4;
+      o.type = type || 'sine';
+      o.frequency.value = freq;
+      if (detune) o.detune.value = detune;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(peak, t0 + Math.min(0.35, dur * 0.3));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(f); f.connect(g); g.connect(master);
+      o.start(t0); o.stop(t0 + dur + 0.05);
+    }
+    function noise() {
+      if (noiseBuf) return noiseBuf;
+      var len = Math.floor(ctx.sampleRate * 0.9);
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < len; i++) { d[i] = (Math.random() * 2 - 1) * (1 - i / len); }
+      return noiseBuf;
+    }
+    function chord() {
+      var t = ctx.currentTime + 0.05;
+      var set = CHORDS[step % CHORDS.length];
+      step++;
+      set.forEach(function (f, i) {
+        note(f, t, 7.4, i % 2 ? 'triangle' : 'sine', 0.05 - i * 0.006, i % 2 ? 4 : -4);
+      });
+      if (Math.random() < 0.6) {
+        var b = BELLS[Math.floor(Math.random() * BELLS.length)];
+        note(b, t + 1.6 + Math.random(), 1.7, 'sine', 0.035);
+      }
+    }
+    return {
+      isOn: function () { return on; },
+      toggle: function () {
+        if (!ensure()) return false;
+        on = !on;
+        var now = ctx.currentTime;
+        master.gain.cancelScheduledValues(now);
+        master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+        master.gain.exponentialRampToValueAtTime(on ? 0.85 : 0.0001, now + (on ? 0.9 : 0.45));
+        if (on) {
+          if (!ambTimer) { chord(); ambTimer = setInterval(chord, 6800); }
+          note(523.25, now + 0.06, 1.1, 'sine', 0.05);
+          note(783.99, now + 0.16, 1.3, 'sine', 0.035);
+        } else if (ambTimer) {
+          clearInterval(ambTimer); ambTimer = null;
+        }
+        try { localStorage.setItem('yuseong-sound', on ? '1' : '0'); } catch (e) {}
+        return on;
+      },
+      chime: function () {
+        if (!on || !ctx) return;
+        var t = ctx.currentTime + 0.01;
+        note(880, t, 0.42, 'sine', 0.07);
+        note(1318.5, t + 0.055, 0.5, 'sine', 0.045);
+      },
+      whoosh: function () {
+        if (!on || !ctx) return;
+        var t = ctx.currentTime;
+        var src = ctx.createBufferSource();
+        src.buffer = noise();
+        var f = ctx.createBiquadFilter();
+        f.type = 'bandpass'; f.Q.value = 1.1;
+        f.frequency.setValueAtTime(340, t);
+        f.frequency.exponentialRampToValueAtTime(1500, t + 0.42);
+        var g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.16, t + 0.1);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+        src.connect(f); f.connect(g); g.connect(master);
+        src.start(t); src.stop(t + 0.6);
+      },
+      pop: function () {
+        if (!on || !ctx) return;
+        var t = ctx.currentTime;
+        note(620, t, 0.14, 'sine', 0.05);
+        note(930, t + 0.03, 0.16, 'sine', 0.03);
+      }
+    };
+  })();
+
+  var soundBtn = document.getElementById('soundBtn');
+  function paintSound() {
+    var on = Sound.isOn();
+    soundBtn.setAttribute('data-on', on ? 'true' : 'false');
+    soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    soundBtn.innerHTML = '<span class="snd-ico">' + (on ? '🔇' : '🔊') + '</span>' +
+      '<span class="snd-txt">' + (on ? '소리 끄기' : '소리 켜기') + '</span>';
+  }
+  soundBtn.addEventListener('click', function () {
+    var on = Sound.toggle();
+    paintSound();
+    toast(on ? '잔잔한 소리를 켰어요' : '소리를 껐어요');
+  });
+  paintSound();
+
+  /* ---------- share ---------- */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function () {
+    var url = location.href;
+    function ok() { toast('링크를 복사했어요'); }
+    function fail() { toast('주소창의 주소를 복사해 주세요'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(ok, fail);
+    } else if (navigator.share) {
+      navigator.share({ title: document.title, url: url }).then(ok, function () {});
+    } else { fail(); }
+  });
+
+  /* ---------- boot ---------- */
+  function boot() {
+    var r = overviewRect();
+    view = r;
+    applyView(r);
+    applyFilter();
+    buildSidebar();
+    readHash();
+    setTimeout(function () { hintEl.classList.remove('gone'); }, 200);
+    setTimeout(function () { hintEl.classList.add('gone'); }, 6500);
+  }
+  boot();
+})();
+
+</script>
+</body>
+</html>
