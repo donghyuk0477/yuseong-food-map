@@ -210,6 +210,7 @@ def hood_markup(hood, lay, count):
             <g fill="none" stroke="#FFFCF2" stroke-width="9" stroke-linecap="round" opacity="0.8">{''.join('<path d="%s"/>' % s for s in streets)}</g>
             <g fill="{lay['deep']}" opacity="0.34">{''.join(bld)}</g>
             <g opacity="0.85">{trees}</g>
+            <rect x="{cx - rx:.0f}" y="{cy - ry:.0f}" width="{rx * 2:.0f}" height="{ry * 2:.0f}" fill="url(#gShade)"/>
             <rect x="{cx - rx:.0f}" y="{cy - ry:.0f}" width="{rx * 2:.0f}" height="{ry * 2:.0f}" fill="url(#paperDots)" opacity="0.4"/>
           </g>
           <path d="{inner}" fill="none" stroke="#FFFDF6" stroke-width="1.8" opacity="0.4" stroke-dasharray="11 10" stroke-linecap="round"/>

@@ -112,22 +112,37 @@
   function hoodRect(h) {
     var s = mapSize();
     var ar = s.w / Math.max(1, s.h);
-    var padX = 1.22, padY = 1.34;
+    var padX = 1.02, padY = 1.12;
     var w = h.rx * 2 * padX;
     var hh = h.ry * 2 * padY;
-    var cy = h.cy + 6;
     if (ar > w / hh) { w = hh * ar; } else { hh = w / ar; }
-    return { x: h.cx - w / 2, y: cy - hh * 0.52, w: w, h: hh };
+    return { x: h.cx - w / 2, y: h.cy - hh * 0.43, w: w, h: hh };
   }
   function applyView(r) { mapEl.setAttribute('viewBox', r.x + ' ' + r.y + ' ' + r.w + ' ' + r.h); }
   function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function unitScale(r) {
+    var m = mapSize();
+    return Math.min(m.w / r.w, m.h / r.h);
+  }
+  var curPinR = 6;
+  function applyPinScale(r, rPx) {
+    var k = rPx / (11.5 * unitScale(r));
+    var t = ' scale(' + k.toFixed(3) + ')';
+    for (var i = 0; i < VENUES.length; i++) {
+      var v = VENUES[i];
+      pinEls[v.id].setAttribute('transform', 'translate(' + v.x + ' ' + v.y + ')' + t);
+    }
+  }
+  function targetPinR(r) { return r.w < CANVAS.w * 0.92 ? 9.2 : 6; }
 
   function animateView(to, ms, done) {
     if (animId) cancelAnimationFrame(animId);
     var from = { x: view.x, y: view.y, w: view.w, h: view.h };
+    var r0 = curPinR, r1 = targetPinR(to);
     if (reduced) {
       view = { x: to.x, y: to.y, w: to.w, h: to.h };
       applyView(view);
+      curPinR = r1; applyPinScale(view, r1);
       if (done) done();
       return;
     }
@@ -143,6 +158,8 @@
         h: from.h + (to.h - from.h) * e
       };
       applyView(view);
+      curPinR = r0 + (r1 - r0) * e;
+      applyPinScale(view, curPinR);
       if (p < 1) { animId = requestAnimationFrame(step); }
       else { animId = 0; if (done) done(); }
     }
@@ -154,11 +171,13 @@
   function layoutLabels(rect) {
     var hood = state.hood ? hoodById[state.hood] : null;
     if (!hood) return;
+    var k = targetPinR(rect) / (11.5 * unitScale(rect));
     var items = VENUES.filter(function (v) { return v.hoodId === state.hood; }).map(function (v) {
-      return { v: v, x: v.x, y: v.y, w: labelWidth(v.short), box: null };
+      return { v: v, x: v.x, y: v.y, w: labelWidth(v.short) * k, box: null, k: k };
     });
     var placed = [];
     var dys = [40, -24, 66, -50, 92];
+    var kk = k;
     items.sort(function (a, b) { return (a.x - b.x) || (a.y - b.y); });
     items.forEach(function (it) {
       var chosen = dys[0];
@@ -178,9 +197,9 @@
       }
       placed.push(it.box);
       var lbl = it.v._label;
-      var ty = Math.min(Math.max(it.box.y + 16, rect.y + 26), rect.y + rect.h - 12);
-      lbl.setAttribute('x', it.cx - it.v.x);
-      lbl.setAttribute('y', ty - it.v.y);
+      var ty = Math.min(Math.max(it.box.y + 16 * kk, rect.y + 26 * kk), rect.y + rect.h - 12 * kk);
+      lbl.setAttribute('x', (it.cx - it.v.x) / kk);
+      lbl.setAttribute('y', (ty - it.v.y) / kk);
     });
   }
 
@@ -251,6 +270,7 @@
     resizeTimer = setTimeout(function () {
       var rect = state.hood ? hoodRect(hoodById[state.hood]) : overviewRect();
       view = rect; applyView(rect);
+      curPinR = targetPinR(rect); applyPinScale(rect, curPinR);
       if (state.hood) layoutLabels(rect);
     }, 140);
   });
@@ -611,11 +631,18 @@
     var r = overviewRect();
     view = r;
     applyView(r);
+    curPinR = targetPinR(r);
+    applyPinScale(r, curPinR);
     applyFilter();
     buildSidebar();
     readHash();
     setTimeout(function () { hintEl.classList.remove('gone'); }, 200);
     setTimeout(function () { hintEl.classList.add('gone'); }, 6500);
   }
+  window.addEventListener('hashchange', function () {
+    if (!location.hash) { if (state.hood) goOverview(true); }
+    else readHash();
+  });
+
   boot();
 })();

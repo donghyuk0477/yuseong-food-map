@@ -53,6 +53,10 @@ __CSS__
           <linearGradient id="gHillB" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#EEF3DA"/><stop offset="1" stop-color="#DEE8C2"/>
           </linearGradient>
+          <linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0.55" stop-color="#7A5230" stop-opacity="0"/>
+            <stop offset="1" stop-color="#7A5230" stop-opacity="0.11"/>
+          </linearGradient>
           <filter id="tagShadow" x="-60%" y="-90%" width="220%" height="300%">
             <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#8A5E2E" flood-opacity="0.22"/>
           </filter>
@@ -95,8 +99,8 @@ __DEFS__
 
         <g id="terrain">
           <!-- hills & woods (north-west) -->
-          <path d="M-80 486 Q 40 312 184 452 Q 268 372 372 478 Q 432 416 512 486 Z" fill="url(#gHillB)"/>
-          <path d="M-80 520 Q 62 386 214 494 Q 306 442 412 520 Z" fill="url(#gHillA)"/>
+          <path d="M-80 486 Q 40 312 184 452 Q 268 372 372 478 Q 432 416 512 486 Q 420 512 300 508 Q 140 502 -80 516 Z" fill="url(#gHillB)"/>
+          <path d="M-80 520 Q 62 386 214 494 Q 306 442 412 520 Q 320 548 190 544 Q 40 538 -80 552 Z" fill="url(#gHillA)"/>
           <path d="M-80 520 Q 62 386 214 494 Q 306 442 412 520" fill="none" stroke="#BCCE95" stroke-width="3.4"/>
           <use href="#tree" transform="translate(30 492) scale(1.7)"/>
           <use href="#tree" transform="translate(78 510) scale(1.3)"/>
@@ -120,10 +124,10 @@ __DEFS__
           </g>
 
           <!-- 갑천 -->
-          <path d="M968 10 C 908 246 874 468 850 700 C 826 930 764 1186 724 1476" fill="none" stroke="#B6D6E2" stroke-width="44" stroke-linecap="round"/>
-          <path d="M968 10 C 908 246 874 468 850 700 C 826 930 764 1186 724 1476" fill="none" stroke="url(#gRiver)" stroke-width="34" stroke-linecap="round"/>
-          <path d="M964 40 C 908 250 878 460 856 690" fill="none" stroke="#E6F3F7" stroke-width="5" opacity="0.7" stroke-linecap="round"/>
-          <text x="922" y="790" font-family="Jua, sans-serif" font-size="24" fill="#7AA5B4" letter-spacing="4" text-anchor="middle">갑천</text>
+          <path d="M952 10 C 916 214 886 400 866 612 C 846 830 800 1080 758 1476" fill="none" stroke="#D6E8EE" stroke-width="42" stroke-linecap="round" opacity="0.85"/>
+          <path d="M952 10 C 916 214 886 400 866 612 C 846 830 800 1080 758 1476" fill="none" stroke="url(#gRiver)" stroke-width="30" stroke-linecap="round"/>
+          <path d="M948 40 C 914 220 890 400 872 600" fill="none" stroke="#EAF5F8" stroke-width="4.5" opacity="0.75" stroke-linecap="round"/>
+          <text transform="translate(898 596) rotate(84)" font-family="Jua, sans-serif" font-size="24" fill="#7FA9B8" letter-spacing="5">갑천</text>
 
           <!-- roads (casing + fill) -->
           <g fill="none" stroke-linecap="round">
@@ -143,10 +147,10 @@ __DEFS__
 
           <!-- scattered trees -->
           <use href="#tree" transform="translate(468 520) scale(1.15)"/>
-          <use href="#tree" transform="translate(946 486) scale(1.15)"/>
-          <use href="#tree" transform="translate(952 720) scale(0.95)"/>
+          <use href="#tree" transform="translate(958 372) scale(1.1)"/>
+          <use href="#tree" transform="translate(944 908) scale(0.95)"/>
           <use href="#tree" transform="translate(878 1140) scale(1.2)"/>
-          <use href="#tree" transform="translate(884 1336) scale(1.3)"/>
+          <use href="#tree" transform="translate(892 1342) scale(1.25)"/>
           <use href="#tree" transform="translate(96 960) scale(1.15)"/>
           <use href="#tree" transform="translate(64 1050) scale(0.95)"/>
           <use href="#tree" transform="translate(352 1140) scale(1.05)"/>
@@ -201,6 +205,9 @@ __DEFS__
           <path d="M-30 1152 C 46 1136 112 1096 168 1062" fill="none" stroke="#CBE4EC" stroke-width="13" stroke-linecap="round"/>
           <path d="M-30 1152 C 46 1136 112 1096 168 1062" fill="none" stroke="#E9F5F8" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
           <text x="22" y="1178" font-family="Jua, sans-serif" font-size="14" fill="#7FA9B8" letter-spacing="1">유성천</text>
+
+          <use href="#tree" transform="translate(930 1090) scale(1.1)"/>
+          <use href="#tree" transform="translate(912 1246) scale(0.9)"/>
 
           <!-- clouds -->
           <use href="#cloud" transform="translate(772 92) scale(1.3)" opacity="0.92"/>

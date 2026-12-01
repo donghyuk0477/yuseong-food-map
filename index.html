@@ -98,7 +98,7 @@ img{display:block}
 .hood .hood-inner{opacity:.55}
 .hood:focus-visible .hood-main{stroke-width:7}
 body.zoomed .hood:not(.active){opacity:.3}
-body.zoomed .hood:not(.active) .hood-tag{opacity:0;pointer-events:none}
+body.zoomed .hood .hood-tag{opacity:0;pointer-events:none}
 .hood-tag{cursor:pointer;transition:opacity .35s var(--ease)}
 .hood.empty{opacity:.5}
 .card-links{position:sticky;bottom:-2px;z-index:2;padding-top:14px;padding-bottom:4px;
@@ -263,7 +263,7 @@ row1{display:block}
   pointer-events:none;
 }
 .card-close{
-  position:absolute;top:10px;right:10px;z-index:2;width:32px;height:32px;border-radius:50%;
+  position:absolute;top:14px;right:14px;z-index:2;width:32px;height:32px;border-radius:50%;
   border:0;background:rgba(255,251,243,.9);color:#4A382A;font-size:15px;cursor:pointer;
   display:grid;place-items:center;box-shadow:var(--shadow-sm);backdrop-filter:blur(4px);
 }
@@ -331,6 +331,7 @@ row1{display:block}
   .hdr h1{font-size:22px}
   .sidebar{display:flex}
   .controls{padding:12px 18px 14px}
+  .c-row1,.chips{max-width:760px;margin-left:auto;margin-right:auto}
   .chips{margin-top:9px}
   .sheet{
     left:50%;right:auto;top:50%;bottom:auto;width:min(560px,calc(100% - 48px));
@@ -344,7 +345,7 @@ row1{display:block}
   .card-name{font-size:23px}
   .card-grip{display:none}
   .strip{display:none}
-  .hint{top:14px}
+  .hint{display:none}
   .facts{grid-template-columns:1fr 1fr;column-gap:18px}
 }
 @media (min-width:980px) and (max-height:760px){
@@ -393,6 +394,10 @@ row1{display:block}
           </linearGradient>
           <linearGradient id="gHillB" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#EEF3DA"/><stop offset="1" stop-color="#DEE8C2"/>
+          </linearGradient>
+          <linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0.55" stop-color="#7A5230" stop-opacity="0"/>
+            <stop offset="1" stop-color="#7A5230" stop-opacity="0.11"/>
           </linearGradient>
           <filter id="tagShadow" x="-60%" y="-90%" width="220%" height="300%">
             <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#8A5E2E" flood-opacity="0.22"/>
@@ -459,8 +464,8 @@ row1{display:block}
 
         <g id="terrain">
           <!-- hills & woods (north-west) -->
-          <path d="M-80 486 Q 40 312 184 452 Q 268 372 372 478 Q 432 416 512 486 Z" fill="url(#gHillB)"/>
-          <path d="M-80 520 Q 62 386 214 494 Q 306 442 412 520 Z" fill="url(#gHillA)"/>
+          <path d="M-80 486 Q 40 312 184 452 Q 268 372 372 478 Q 432 416 512 486 Q 420 512 300 508 Q 140 502 -80 516 Z" fill="url(#gHillB)"/>
+          <path d="M-80 520 Q 62 386 214 494 Q 306 442 412 520 Q 320 548 190 544 Q 40 538 -80 552 Z" fill="url(#gHillA)"/>
           <path d="M-80 520 Q 62 386 214 494 Q 306 442 412 520" fill="none" stroke="#BCCE95" stroke-width="3.4"/>
           <use href="#tree" transform="translate(30 492) scale(1.7)"/>
           <use href="#tree" transform="translate(78 510) scale(1.3)"/>
@@ -484,10 +489,10 @@ row1{display:block}
           </g>
 
           <!-- 갑천 -->
-          <path d="M968 10 C 908 246 874 468 850 700 C 826 930 764 1186 724 1476" fill="none" stroke="#B6D6E2" stroke-width="44" stroke-linecap="round"/>
-          <path d="M968 10 C 908 246 874 468 850 700 C 826 930 764 1186 724 1476" fill="none" stroke="url(#gRiver)" stroke-width="34" stroke-linecap="round"/>
-          <path d="M964 40 C 908 250 878 460 856 690" fill="none" stroke="#E6F3F7" stroke-width="5" opacity="0.7" stroke-linecap="round"/>
-          <text x="922" y="790" font-family="Jua, sans-serif" font-size="24" fill="#7AA5B4" letter-spacing="4" text-anchor="middle">갑천</text>
+          <path d="M952 10 C 916 214 886 400 866 612 C 846 830 800 1080 758 1476" fill="none" stroke="#D6E8EE" stroke-width="42" stroke-linecap="round" opacity="0.85"/>
+          <path d="M952 10 C 916 214 886 400 866 612 C 846 830 800 1080 758 1476" fill="none" stroke="url(#gRiver)" stroke-width="30" stroke-linecap="round"/>
+          <path d="M948 40 C 914 220 890 400 872 600" fill="none" stroke="#EAF5F8" stroke-width="4.5" opacity="0.75" stroke-linecap="round"/>
+          <text transform="translate(898 596) rotate(84)" font-family="Jua, sans-serif" font-size="24" fill="#7FA9B8" letter-spacing="5">갑천</text>
 
           <!-- roads (casing + fill) -->
           <g fill="none" stroke-linecap="round">
@@ -507,10 +512,10 @@ row1{display:block}
 
           <!-- scattered trees -->
           <use href="#tree" transform="translate(468 520) scale(1.15)"/>
-          <use href="#tree" transform="translate(946 486) scale(1.15)"/>
-          <use href="#tree" transform="translate(952 720) scale(0.95)"/>
+          <use href="#tree" transform="translate(958 372) scale(1.1)"/>
+          <use href="#tree" transform="translate(944 908) scale(0.95)"/>
           <use href="#tree" transform="translate(878 1140) scale(1.2)"/>
-          <use href="#tree" transform="translate(884 1336) scale(1.3)"/>
+          <use href="#tree" transform="translate(892 1342) scale(1.25)"/>
           <use href="#tree" transform="translate(96 960) scale(1.15)"/>
           <use href="#tree" transform="translate(64 1050) scale(0.95)"/>
           <use href="#tree" transform="translate(352 1140) scale(1.05)"/>
@@ -566,6 +571,9 @@ row1{display:block}
           <path d="M-30 1152 C 46 1136 112 1096 168 1062" fill="none" stroke="#E9F5F8" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
           <text x="22" y="1178" font-family="Jua, sans-serif" font-size="14" fill="#7FA9B8" letter-spacing="1">유성천</text>
 
+          <use href="#tree" transform="translate(930 1090) scale(1.1)"/>
+          <use href="#tree" transform="translate(912 1246) scale(0.9)"/>
+
           <!-- clouds -->
           <use href="#cloud" transform="translate(772 92) scale(1.3)" opacity="0.92"/>
           <use href="#cloud" transform="translate(420 74) scale(0.85)" opacity="0.8"/>
@@ -598,6 +606,7 @@ row1{display:block}
             <g fill="none" stroke="#FFFCF2" stroke-width="9" stroke-linecap="round" opacity="0.8"><path d="M 427 206 Q 663 228 893 234"/><path d="M 427 414 Q 662 410 893 421"/><path d="M 680 145 Q 719 317 695 455"/></g>
             <g fill="#A2802C" opacity="0.34"><rect x="-18" y="-10" width="37" height="20" rx="2.5" transform="translate(510 245) rotate(-9)"/><rect x="-12" y="-9" width="23" height="18" rx="2.5" transform="translate(701 393) rotate(-8)"/><rect x="-12" y="-7" width="24" height="14" rx="2.5" transform="translate(821 237) rotate(-10)"/><rect x="-15" y="-8" width="29" height="17" rx="2.5" transform="translate(497 194) rotate(-3)"/><rect x="-17" y="-8" width="33" height="16" rx="2.5" transform="translate(687 261) rotate(-0)"/><rect x="-14" y="-8" width="28" height="17" rx="2.5" transform="translate(616 351) rotate(10)"/><rect x="-16" y="-10" width="32" height="20" rx="2.5" transform="translate(755 267) rotate(-11)"/><rect x="-10" y="-7" width="19" height="14" rx="2.5" transform="translate(563 333) rotate(-6)"/><rect x="-19" y="-13" width="38" height="26" rx="2.5" transform="translate(654 194) rotate(7)"/><rect x="-18" y="-9" width="35" height="18" rx="2.5" transform="translate(780 387) rotate(-8)"/></g>
             <g opacity="0.85">['<use href="#tree" transform="translate(638 332) scale(1.18)"/>', '<use href="#tree" transform="translate(753 207) scale(0.87)"/>', '<use href="#tree" transform="translate(623 247) scale(0.95)"/>', '<use href="#tree" transform="translate(763 307) scale(1.09)"/>']</g>
+            <rect x="432" y="148" width="456" height="304" fill="url(#gShade)"/>
             <rect x="432" y="148" width="456" height="304" fill="url(#paperDots)" opacity="0.4"/>
           </g>
           <path d="M 858.5 302.3 C 858.9 321.9 845.2 344.1 830.7 362.3 C 816.2 380.4 796.0 399.3 771.5 411.0 C 747.0 422.6 713.2 430.1 683.9 432.3 C 654.6 434.5 624.1 431.4 595.7 423.9 C 567.2 416.5 535.0 402.6 513.1 387.8 C 491.2 373.1 472.6 354.9 464.5 335.3 C 456.4 315.6 456.4 288.5 464.6 270.1 C 472.7 251.8 491.7 239.6 513.3 225.4 C 534.9 211.2 566.4 193.0 594.0 185.0 C 621.5 176.9 647.7 174.5 678.7 177.1 C 709.7 179.7 754.9 189.4 779.9 200.7 C 804.8 211.9 815.4 227.9 828.5 244.8 C 841.6 261.7 858.2 282.7 858.5 302.3 Z" fill="none" stroke="#FFFDF6" stroke-width="1.8" opacity="0.4" stroke-dasharray="11 10" stroke-linecap="round"/>
@@ -614,6 +623,7 @@ row1{display:block}
             <g fill="none" stroke="#FFFCF2" stroke-width="9" stroke-linecap="round" opacity="0.8"><path d="M 28 616 Q 226 661 448 629"/><path d="M 28 837 Q 215 828 448 812"/><path d="M 260 563 Q 201 730 223 869"/></g>
             <g fill="#657C3C" opacity="0.34"><rect x="-18" y="-11" width="37" height="22" rx="2.5" transform="translate(119 706) rotate(8)"/><rect x="-13" y="-12" width="26" height="23" rx="2.5" transform="translate(120 630) rotate(-5)"/><rect x="-18" y="-10" width="36" height="20" rx="2.5" transform="translate(95 682) rotate(6)"/><rect x="-11" y="-12" width="21" height="25" rx="2.5" transform="translate(390 704) rotate(-5)"/><rect x="-10" y="-11" width="20" height="22" rx="2.5" transform="translate(147 802) rotate(-7)"/><rect x="-11" y="-9" width="22" height="18" rx="2.5" transform="translate(103 790) rotate(-11)"/><rect x="-16" y="-9" width="33" height="17" rx="2.5" transform="translate(127 756) rotate(7)"/><rect x="-13" y="-9" width="26" height="17" rx="2.5" transform="translate(272 632) rotate(-2)"/><rect x="-13" y="-8" width="25" height="16" rx="2.5" transform="translate(342 728) rotate(-4)"/><rect x="-16" y="-8" width="31" height="17" rx="2.5" transform="translate(147 620) rotate(-7)"/></g>
             <g opacity="0.85">['<use href="#tree" transform="translate(330 721) scale(1.12)"/>', '<use href="#tree" transform="translate(284 807) scale(0.95)"/>', '<use href="#tree" transform="translate(378 752) scale(0.86)"/>', '<use href="#tree" transform="translate(279 757) scale(1.24)"/>']</g>
+            <rect x="32" y="566" width="412" height="300" fill="url(#gShade)"/>
             <rect x="32" y="566" width="412" height="300" fill="url(#paperDots)" opacity="0.4"/>
           </g>
           <path d="M 412.2 722.4 C 412.3 741.2 412.1 759.9 400.2 776.4 C 388.2 793.0 363.5 809.8 340.4 821.8 C 317.2 833.8 289.9 845.8 261.2 848.4 C 232.5 850.9 195.9 844.7 168.2 837.4 C 140.4 830.1 110.8 818.3 94.9 804.4 C 79.0 790.5 78.7 772.1 72.9 753.9 C 67.1 735.6 55.2 714.7 60.0 694.9 C 64.9 675.0 81.8 650.4 102.1 634.8 C 122.3 619.1 155.4 606.5 181.6 600.9 C 207.8 595.3 233.7 599.3 259.2 601.3 C 284.7 603.3 311.2 602.3 334.6 612.7 C 358.0 623.2 386.5 645.7 399.4 664.0 C 412.4 682.3 412.0 703.7 412.2 722.4 Z" fill="none" stroke="#FFFDF6" stroke-width="1.8" opacity="0.4" stroke-dasharray="11 10" stroke-linecap="round"/>
@@ -630,6 +640,7 @@ row1{display:block}
             <g fill="none" stroke="#FFFCF2" stroke-width="9" stroke-linecap="round" opacity="0.8"><path d="M 334 882 Q 526 887 714 883"/><path d="M 334 1067 Q 508 1039 714 1076"/><path d="M 550 827 Q 559 953 509 1105"/></g>
             <g fill="#875B75" opacity="0.34"><rect x="-19" y="-12" width="37" height="23" rx="2.5" transform="translate(537 908) rotate(0)"/><rect x="-14" y="-7" width="27" height="14" rx="2.5" transform="translate(588 1060) rotate(9)"/><rect x="-13" y="-9" width="26" height="19" rx="2.5" transform="translate(660 926) rotate(6)"/><rect x="-15" y="-12" width="29" height="25" rx="2.5" transform="translate(646 1024) rotate(-7)"/><rect x="-11" y="-8" width="22" height="17" rx="2.5" transform="translate(464 923) rotate(9)"/><rect x="-17" y="-11" width="34" height="22" rx="2.5" transform="translate(519 962) rotate(-11)"/><rect x="-10" y="-12" width="21" height="24" rx="2.5" transform="translate(584 875) rotate(2)"/><rect x="-13" y="-11" width="26" height="23" rx="2.5" transform="translate(532 873) rotate(-7)"/><rect x="-14" y="-11" width="28" height="22" rx="2.5" transform="translate(519 1010) rotate(-3)"/><rect x="-17" y="-8" width="34" height="16" rx="2.5" transform="translate(390 1028) rotate(-8)"/></g>
             <g opacity="0.85">['<use href="#tree" transform="translate(574 1053) scale(1.17)"/>', '<use href="#tree" transform="translate(476 1005) scale(1.18)"/>', '<use href="#tree" transform="translate(565 1057) scale(1.24)"/>', '<use href="#tree" transform="translate(446 899) scale(0.92)"/>']</g>
+            <rect x="338" y="830" width="372" height="272" fill="url(#gShade)"/>
             <rect x="338" y="830" width="372" height="272" fill="url(#paperDots)" opacity="0.4"/>
           </g>
           <path d="M 684.5 971.1 C 682.4 989.2 671.2 1011.9 659.5 1026.9 C 647.9 1041.9 633.2 1052.0 614.6 1060.9 C 595.9 1069.8 571.6 1077.2 547.8 1080.4 C 524.0 1083.6 496.9 1086.0 471.9 1080.1 C 446.9 1074.2 414.7 1058.3 397.8 1045.0 C 380.9 1031.7 374.7 1017.3 370.3 1000.3 C 365.9 983.4 367.1 960.3 371.5 943.2 C 376.0 926.0 380.4 910.1 396.9 897.6 C 413.4 885.1 447.3 874.1 470.6 868.1 C 493.9 862.1 512.3 859.3 536.7 861.8 C 561.1 864.4 594.7 874.2 617.2 883.6 C 639.7 893.0 660.6 903.5 671.8 918.1 C 683.0 932.7 686.5 952.9 684.5 971.1 Z" fill="none" stroke="#FFFDF6" stroke-width="1.8" opacity="0.4" stroke-dasharray="11 10" stroke-linecap="round"/>
@@ -646,6 +657,7 @@ row1{display:block}
             <g fill="none" stroke="#FFFCF2" stroke-width="9" stroke-linecap="round" opacity="0.8"><path d="M 58 1142 Q 285 1167 486 1132"/><path d="M 58 1361 Q 287 1348 486 1336"/><path d="M 271 1081 Q 299 1248 274 1383"/></g>
             <g fill="#B06438" opacity="0.34"><rect x="-12" y="-8" width="25" height="17" rx="2.5" transform="translate(311 1324) rotate(-0)"/><rect x="-14" y="-9" width="28" height="18" rx="2.5" transform="translate(170 1298) rotate(0)"/><rect x="-12" y="-7" width="23" height="13" rx="2.5" transform="translate(350 1291) rotate(2)"/><rect x="-12" y="-10" width="25" height="21" rx="2.5" transform="translate(133 1132) rotate(10)"/><rect x="-15" y="-11" width="29" height="21" rx="2.5" transform="translate(310 1167) rotate(-1)"/><rect x="-12" y="-8" width="24" height="16" rx="2.5" transform="translate(337 1221) rotate(4)"/><rect x="-19" y="-9" width="37" height="18" rx="2.5" transform="translate(167 1266) rotate(10)"/><rect x="-16" y="-8" width="31" height="15" rx="2.5" transform="translate(416 1311) rotate(-2)"/><rect x="-15" y="-11" width="31" height="22" rx="2.5" transform="translate(377 1265) rotate(10)"/><rect x="-12" y="-11" width="24" height="23" rx="2.5" transform="translate(244 1320) rotate(8)"/></g>
             <g opacity="0.85">['<use href="#tree" transform="translate(164 1179) scale(1.08)"/>', '<use href="#tree" transform="translate(420 1258) scale(1.12)"/>', '<use href="#tree" transform="translate(168 1180) scale(1.16)"/>', '<use href="#tree" transform="translate(139 1262) scale(1.15)"/>']</g>
+            <rect x="62" y="1084" width="420" height="296" fill="url(#gShade)"/>
             <rect x="62" y="1084" width="420" height="296" fill="url(#paperDots)" opacity="0.4"/>
           </g>
           <path d="M 453.7 1235.8 C 455.6 1255.4 451.0 1277.7 437.6 1294.8 C 424.3 1312.0 398.6 1327.1 373.7 1338.7 C 348.7 1350.4 316.4 1362.2 287.7 1364.8 C 259.0 1367.4 226.0 1361.4 201.6 1354.3 C 177.2 1347.2 159.4 1336.1 141.4 1322.3 C 123.4 1308.5 102.1 1289.5 93.6 1271.3 C 85.2 1253.1 83.8 1231.7 90.8 1213.0 C 97.8 1194.4 115.7 1175.2 135.4 1159.6 C 155.1 1144.1 182.6 1127.2 209.0 1119.6 C 235.5 1112.0 266.1 1111.4 294.1 1114.0 C 322.0 1116.7 354.6 1124.9 376.6 1135.4 C 398.7 1146.0 413.5 1160.6 426.4 1177.4 C 439.2 1194.1 451.8 1216.3 453.7 1235.8 Z" fill="none" stroke="#FFFDF6" stroke-width="1.8" opacity="0.4" stroke-dasharray="11 10" stroke-linecap="round"/>
@@ -811,22 +823,37 @@ row1{display:block}
   function hoodRect(h) {
     var s = mapSize();
     var ar = s.w / Math.max(1, s.h);
-    var padX = 1.22, padY = 1.34;
+    var padX = 1.02, padY = 1.12;
     var w = h.rx * 2 * padX;
     var hh = h.ry * 2 * padY;
-    var cy = h.cy + 6;
     if (ar > w / hh) { w = hh * ar; } else { hh = w / ar; }
-    return { x: h.cx - w / 2, y: cy - hh * 0.52, w: w, h: hh };
+    return { x: h.cx - w / 2, y: h.cy - hh * 0.43, w: w, h: hh };
   }
   function applyView(r) { mapEl.setAttribute('viewBox', r.x + ' ' + r.y + ' ' + r.w + ' ' + r.h); }
   function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function unitScale(r) {
+    var m = mapSize();
+    return Math.min(m.w / r.w, m.h / r.h);
+  }
+  var curPinR = 6;
+  function applyPinScale(r, rPx) {
+    var k = rPx / (11.5 * unitScale(r));
+    var t = ' scale(' + k.toFixed(3) + ')';
+    for (var i = 0; i < VENUES.length; i++) {
+      var v = VENUES[i];
+      pinEls[v.id].setAttribute('transform', 'translate(' + v.x + ' ' + v.y + ')' + t);
+    }
+  }
+  function targetPinR(r) { return r.w < CANVAS.w * 0.92 ? 9.2 : 6; }
 
   function animateView(to, ms, done) {
     if (animId) cancelAnimationFrame(animId);
     var from = { x: view.x, y: view.y, w: view.w, h: view.h };
+    var r0 = curPinR, r1 = targetPinR(to);
     if (reduced) {
       view = { x: to.x, y: to.y, w: to.w, h: to.h };
       applyView(view);
+      curPinR = r1; applyPinScale(view, r1);
       if (done) done();
       return;
     }
@@ -842,6 +869,8 @@ row1{display:block}
         h: from.h + (to.h - from.h) * e
       };
       applyView(view);
+      curPinR = r0 + (r1 - r0) * e;
+      applyPinScale(view, curPinR);
       if (p < 1) { animId = requestAnimationFrame(step); }
       else { animId = 0; if (done) done(); }
     }
@@ -853,11 +882,13 @@ row1{display:block}
   function layoutLabels(rect) {
     var hood = state.hood ? hoodById[state.hood] : null;
     if (!hood) return;
+    var k = targetPinR(rect) / (11.5 * unitScale(rect));
     var items = VENUES.filter(function (v) { return v.hoodId === state.hood; }).map(function (v) {
-      return { v: v, x: v.x, y: v.y, w: labelWidth(v.short), box: null };
+      return { v: v, x: v.x, y: v.y, w: labelWidth(v.short) * k, box: null, k: k };
     });
     var placed = [];
     var dys = [40, -24, 66, -50, 92];
+    var kk = k;
     items.sort(function (a, b) { return (a.x - b.x) || (a.y - b.y); });
     items.forEach(function (it) {
       var chosen = dys[0];
@@ -877,9 +908,9 @@ row1{display:block}
       }
       placed.push(it.box);
       var lbl = it.v._label;
-      var ty = Math.min(Math.max(it.box.y + 16, rect.y + 26), rect.y + rect.h - 12);
-      lbl.setAttribute('x', it.cx - it.v.x);
-      lbl.setAttribute('y', ty - it.v.y);
+      var ty = Math.min(Math.max(it.box.y + 16 * kk, rect.y + 26 * kk), rect.y + rect.h - 12 * kk);
+      lbl.setAttribute('x', (it.cx - it.v.x) / kk);
+      lbl.setAttribute('y', (ty - it.v.y) / kk);
     });
   }
 
@@ -950,6 +981,7 @@ row1{display:block}
     resizeTimer = setTimeout(function () {
       var rect = state.hood ? hoodRect(hoodById[state.hood]) : overviewRect();
       view = rect; applyView(rect);
+      curPinR = targetPinR(rect); applyPinScale(rect, curPinR);
       if (state.hood) layoutLabels(rect);
     }, 140);
   });
@@ -1310,12 +1342,19 @@ row1{display:block}
     var r = overviewRect();
     view = r;
     applyView(r);
+    curPinR = targetPinR(r);
+    applyPinScale(r, curPinR);
     applyFilter();
     buildSidebar();
     readHash();
     setTimeout(function () { hintEl.classList.remove('gone'); }, 200);
     setTimeout(function () { hintEl.classList.add('gone'); }, 6500);
   }
+  window.addEventListener('hashchange', function () {
+    if (!location.hash) { if (state.hood) goOverview(true); }
+    else readHash();
+  });
+
   boot();
 })();
 
