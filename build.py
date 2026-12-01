@@ -48,6 +48,7 @@ PINPOS = {
     "bongmyeong-byeokdolgopchang":(-0.22, -0.04),
     "bongmyeong-hoyeonjae":       ( 0.34,  0.04),
     "bongmyeong-doritori":        ( 0.78,  0.20),
+    "bongmyeong-jeil-ogyeopsal":  (-0.02,  0.28),
     "bongmyeong-padofishery":     (-0.54,  0.54),
     "bongmyeong-1984":            ( 0.10,  0.62),
     "bongmyeong-bakbongmyeong":   ( 0.66,  0.56),
@@ -104,6 +105,7 @@ BUCKET_BY_ID = {
     "bongmyeong-busangalmaegi": "gogi",
     "bongmyeong-taepyeong": "hansik",
     "bongmyeong-byeokdolgopchang": "gogi",
+    "bongmyeong-jeil-ogyeopsal": "gogi",
     "bongmyeong-hoyeonjae": "gogi",
     "bongmyeong-doritori": "izakaya",
     "bongmyeong-padofishery": "pocha",
@@ -149,6 +151,7 @@ SHORT = {
     "bongmyeong-busangalmaegi": "부산갈매기",
     "bongmyeong-taepyeong": "태평소국밥",
     "bongmyeong-byeokdolgopchang": "벽돌곱창",
+    "bongmyeong-jeil-ogyeopsal": "제일오겹살",
     "bongmyeong-hoyeonjae": "호연재",
     "bongmyeong-doritori": "도리토리",
     "bongmyeong-padofishery": "파도수산",
@@ -191,6 +194,7 @@ SUB_SHORT = {
     "bongmyeong-busangalmaegi": "돼지 소금구이",
     "bongmyeong-taepyeong": "소국밥·내장탕",
     "bongmyeong-byeokdolgopchang": "한우곱창 모둠",
+    "bongmyeong-jeil-ogyeopsal": "제주돼지 오겹살",
     "bongmyeong-hoyeonjae": "닭갈비·숯불구이",
     "bongmyeong-doritori": "이자카야·야키토리",
     "bongmyeong-padofishery": "모둠회·포차",
@@ -331,7 +335,7 @@ def hood_markup(hood, lay, count):
 
 
 def check_layout(data):
-    """All 40 ids need a pin, a bucket and short names; pin spacing must stay clean."""
+    """All 41 ids need a pin, a bucket and short names; pin spacing must stay clean."""
     ids = [v["id"] for v in data["venues"]]
     for name, table in (("PINPOS", PINPOS), ("BUCKET_BY_ID", BUCKET_BY_ID),
                         ("SHORT", SHORT), ("SUB_SHORT", SUB_SHORT)):

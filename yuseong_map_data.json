@@ -8,20 +8,21 @@
       "죽동",
       "궁동"
     ],
-    "venue_count": 40,
+    "venue_count": 41,
     "mix": {
-      "맛집": 26,
+      "맛집": 27,
       "술집": 14
     },
-    "per_neighborhood": 10,
+    "per_neighborhood": "봉명동 11 · 관평동·죽동·궁동 각 10",
     "checked_at": "2026-12-01",
     "coordinate_system": "WGS84 (lat, lng)",
-    "ranking_method": "네이버 플레이스 별점 × log10(10 + 방문자 리뷰 수)로 동별 1~10위. 네이버 별점이 없는 업소는 구글 평점(리뷰 50건 이상) 또는 4.70으로 보정했다. 별점·리뷰 수는 2026-12-01 네이버 플레이스 기준.",
+    "ranking_method": "네이버 플레이스 별점 × log10(10 + 방문자 리뷰 수)로 동별 1~11위. 네이버 별점이 없는 업소는 구글 평점(리뷰 50건 이상) 또는 4.70으로 보정했다. 별점·리뷰 수는 2026-12-01 네이버 플레이스 기준.",
     "notes": [
       "모든 업소는 2026-12-01 네이버 플레이스에서 영업 상태(영업 중/영업 전/24시간 영업)와 주간 영업시간을 확인했다. 구글맵 business_status가 OPERATIONAL인 곳은 교차 확인했다.",
       "법정동은 네이버 플레이스 지번 주소(봉명동/관평동/죽동/궁동)로 확인했다.",
       "메뉴 가격은 네이버 플레이스 업주 등록 메뉴 기준이며 변동될 수 있다.",
-      "rating.value는 네이버 별점, reviews는 네이버 방문자 리뷰 수다. 별점 미표시 업소는 rating.value가 null이거나 구글 평점이며 rating.source에 근거를 적었다."
+      "rating.value는 네이버 별점, reviews는 네이버 방문자 리뷰 수다. 별점 미표시 업소는 rating.value가 null이거나 구글 평점이며 rating.source에 근거를 적었다.",
+      "2026-12-01 봉명동 제일오겹살 대전봉명본점(네이버 플레이스 1319825557)을 추가했다. 별점 4.94·방문자 리뷰 4,415건, 매일 12:00~다음 날 02:00, 휴무 없음, 주차 2시간 무료."
     ]
   },
   "neighborhoods": [
@@ -816,12 +817,167 @@
       ]
     },
     {
-      "id": "bongmyeong-hoyeonjae",
+      "id": "bongmyeong-jeil-ogyeopsal",
       "hood_id": "bongmyeong",
       "hood_name": "봉명동",
       "neighborhood": "봉명동",
       "neighborhood_id": "bongmyeong",
       "rank_in_hood": 6,
+      "name": "제일오겹살 대전봉명본점",
+      "naver_name": "제일오겹살 대전봉명본점",
+      "name_alias": "제일오겹살",
+      "type": "맛집",
+      "sub_category": "한식·고기(제주돼지 오겹살)",
+      "subcategory": "한식·고기(제주돼지 오겹살)",
+      "address_road": "대전 유성구 문화원로 94 1층 105호",
+      "address_jibun": "대전 유성구 봉명동 621-2",
+      "address_jibeon": "대전 유성구 봉명동 621-2",
+      "lat": 36.3588147,
+      "lng": 127.3463133,
+      "position_ko": "유성온천역 7번 출구 도보 13분(834m), 문화원로 94 1층 105호. 건물 뒤 지하주차장 2시간 무료(최대 4시간).",
+      "signature_menus": [
+        {
+          "name": "100% 무항생제 제주돼지 오겹살 170g",
+          "price": "17,000원"
+        },
+        {
+          "name": "숄더랙(제주돼지 뼈목살)",
+          "price": "37,000원"
+        },
+        {
+          "name": "제주 해물 된장찌개",
+          "price": "8,000원"
+        },
+        {
+          "name": "전라도 애호박찌개",
+          "price": "8,000원"
+        },
+        {
+          "name": "된장술밥",
+          "price": "8,000원"
+        },
+        {
+          "name": "제일오겹살 하이볼",
+          "price": "7,900원"
+        },
+        {
+          "name": "비빔막국수",
+          "price": "8,000원"
+        }
+      ],
+      "signature_menu": [
+        {
+          "name": "100% 무항생제 제주돼지 오겹살 170g",
+          "price": "17,000원"
+        },
+        {
+          "name": "숄더랙(제주돼지 뼈목살)",
+          "price": "37,000원"
+        },
+        {
+          "name": "제주 해물 된장찌개",
+          "price": "8,000원"
+        },
+        {
+          "name": "전라도 애호박찌개",
+          "price": "8,000원"
+        },
+        {
+          "name": "된장술밥",
+          "price": "8,000원"
+        },
+        {
+          "name": "제일오겹살 하이볼",
+          "price": "7,900원"
+        },
+        {
+          "name": "비빔막국수",
+          "price": "8,000원"
+        }
+      ],
+      "price_range": "1인 30,000~40,000원",
+      "hours": "매일 12:00~다음 날 02:00",
+      "hours_weekly": [
+        {
+          "day": "월",
+          "open": "12:00",
+          "close": "02:00"
+        },
+        {
+          "day": "화",
+          "open": "12:00",
+          "close": "02:00"
+        },
+        {
+          "day": "수",
+          "open": "12:00",
+          "close": "02:00"
+        },
+        {
+          "day": "목",
+          "open": "12:00",
+          "close": "02:00"
+        },
+        {
+          "day": "금",
+          "open": "12:00",
+          "close": "02:00"
+        },
+        {
+          "day": "토",
+          "open": "12:00",
+          "close": "02:00"
+        },
+        {
+          "day": "일",
+          "open": "12:00",
+          "close": "02:00"
+        }
+      ],
+      "closed_days": "없음",
+      "closed": "없음",
+      "phone": "0507-1323-3725",
+      "naver_rating": 4.94,
+      "naver_review_count": 4415,
+      "naver_blog_review_count": null,
+      "google_rating": 4.8,
+      "google_review_count": 84,
+      "rating_source": "네이버 플레이스",
+      "rank_score": 18.011,
+      "rating": {
+        "source": "네이버 플레이스",
+        "value": 4.94,
+        "reviews": 4415
+      },
+      "review_count": 4415,
+      "naver_place_id": "1319825557",
+      "naver_url": "https://m.place.naver.com/restaurant/1319825557/home",
+      "url_naver": "https://m.place.naver.com/restaurant/1319825557/home",
+      "kakao_url": "http://place.map.kakao.com/907980718",
+      "url_kakao": "http://place.map.kakao.com/907980718",
+      "url_google": "https://maps.google.com/?cid=5041821357881390973&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "open_status": "영업 중",
+      "description_ko": "제주에서 당일 공수한 무항생제 제주돼지 오겹살 170g 17,000원, 뼈목살 숄더랙 37,000원. 직원이 처음부터 끝까지 구워 주고, 구운 김치를 올린 고기초밥과 제주 해물 된장찌개·전라도 애호박찌개가 밥 반찬으로 따라오는 봉명동 대표 고깃집.",
+      "mood_ko": "갈색 벽돌벽에 노란 조명, 재즈가 낮게 흐르는 홀. 두툼한 오겹살이 불판에서 노릇하게 익고 직원이 가위로 잘라 주는 사이, 구운 김치 고기초밥과 멜젓·마늘 기름장·콩가루 소스 종지가 상에 늘어선다.",
+      "visual_prompt_en": "Ghibli-style anime Korean pork belly BBQ restaurant, thick five-layer pork belly slices sizzling golden on a charcoal grill, staff in apron cutting the meat with scissors, grilled-kimchi meat sushi bites, clay pot of bubbling stew, perilla leaves and sliced radish wraps, many small sauce dishes, warm brick wall and amber pendant lamps, jazz evening mood.",
+      "source_urls": [
+        "https://m.place.naver.com/restaurant/1319825557/home",
+        "http://place.map.kakao.com/907980718",
+        "https://maps.google.com/?cid=5041821357881390973&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      ],
+      "sources": [
+        "https://m.place.naver.com/restaurant/1319825557/home",
+        "http://place.map.kakao.com/907980718",
+        "https://maps.google.com/?cid=5041821357881390973&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+      ]
+    },
+    {
+      "id": "bongmyeong-hoyeonjae",
+      "hood_id": "bongmyeong",
+      "hood_name": "봉명동",
+      "neighborhood": "봉명동",
+      "neighborhood_id": "bongmyeong",
+      "rank_in_hood": 7,
       "name": "숯불닭구이 호연재",
       "naver_name": "숯불닭구이 호연재",
       "name_alias": null,
@@ -967,7 +1123,7 @@
       "hood_name": "봉명동",
       "neighborhood": "봉명동",
       "neighborhood_id": "bongmyeong",
-      "rank_in_hood": 7,
+      "rank_in_hood": 8,
       "name": "도리토리 대전봉명점",
       "naver_name": "도리토리 대전봉명점",
       "name_alias": null,
@@ -1113,7 +1269,7 @@
       "hood_name": "봉명동",
       "neighborhood": "봉명동",
       "neighborhood_id": "bongmyeong",
-      "rank_in_hood": 8,
+      "rank_in_hood": 9,
       "name": "파도수산&포차 봉명본점",
       "naver_name": "파도수산&포차 봉명본점",
       "name_alias": null,
@@ -1257,7 +1413,7 @@
       "hood_name": "봉명동",
       "neighborhood": "봉명동",
       "neighborhood_id": "bongmyeong",
-      "rank_in_hood": 9,
+      "rank_in_hood": 10,
       "name": "1984술마시는작업실 봉명점",
       "naver_name": "1984술마시는작업실 봉명점",
       "name_alias": null,
@@ -1396,7 +1552,7 @@
       "hood_name": "봉명동",
       "neighborhood": "봉명동",
       "neighborhood_id": "bongmyeong",
-      "rank_in_hood": 10,
+      "rank_in_hood": 11,
       "name": "박봉명생갈비",
       "naver_name": "박봉명생갈비",
       "name_alias": null,
