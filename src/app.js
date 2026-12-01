@@ -445,14 +445,14 @@
         '<p class="card-desc">' + esc(v.desc) + '</p>' +
         '<div class="menu"><p class="menu-title">대표 메뉴</p><ul style="margin:0;padding:0;list-style:none">' + menus + '</ul></div>' +
         '<div class="facts">' + facts + '</div>' +
-        '<div class="card-links">' +
-          '<a class="btn-naver" href="' + esc(v.naver) + '" target="_blank" rel="noopener">' +
-            '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 2h20v20H2z" opacity="0"/><path fill="currentColor" d="M4 4h5.2l4.9 7.3V4H20v16h-5.2L9.9 12.7V20H4z"/></svg>네이버 지도</a>' +
-          '<a class="btn-kakao" href="' + esc(v.kakao) + '" target="_blank" rel="noopener">' +
-            '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.3 3 10.3c0 2.5 1.5 4.7 3.8 6.1l-.9 3.3 3.7-2.1c.8.2 1.6.3 2.4.3 5.1 0 9-3.3 9-7.3S17.1 3 12 3z"/></svg>카카오맵</a>' +
-        '</div>' +
         '<p class="disclaimer">영업시간·휴무는 방문 전 한번 더 확인해 주세요 (' + esc(CHECKED_AT) + ' 기준)</p>' +
       '</div>';
+
+    document.getElementById('cardFooter').innerHTML =
+      '<a class="btn-naver" href="' + esc(v.naver) + '" target="_blank" rel="noopener">' +
+        '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h5.2l4.9 7.3V4H20v16h-5.2L9.9 12.7V20H4z"/></svg>네이버 지도</a>' +
+      '<a class="btn-kakao" href="' + esc(v.kakao) + '" target="_blank" rel="noopener">' +
+        '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.3 3 10.3c0 2.5 1.5 4.7 3.8 6.1l-.9 3.3 3.7-2.1c.8.2 1.6.3 2.4.3 5.1 0 9-3.3 9-7.3S17.1 3 12 3z"/></svg>카카오맵</a>';
 
     sheet.classList.add('show');
     backdrop.classList.add('show');
