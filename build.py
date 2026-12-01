@@ -12,7 +12,15 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
 ASSETS = os.path.join(ROOT, "assets")
-DATA_PATH = os.path.join(os.path.dirname(ROOT), "yuseong_map_data.json")
+def _data_path():
+    for p in (os.path.join(ROOT, "yuseong_map_data.json"),
+              os.path.join(os.path.dirname(ROOT), "yuseong_map_data.json")):
+        if os.path.exists(p):
+            return p
+    return os.path.join(ROOT, "yuseong_map_data.json")
+
+
+DATA_PATH = _data_path()
 CHECKED_AT = "2026.12.01"
 
 # ---- map layout (stylized but faithful relative geography) -------------------

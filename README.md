@@ -21,13 +21,14 @@ src/styles.css      ← 스타일 원본
 src/app.js          ← 지도·필터·카드·사운드 로직 원본
 src/index.template.html
 build.py            ← src/* + 유성구 데이터로 index.html을 다시 만드는 스크립트
+yuseong_map_data.json ← 가게 20곳 검증 데이터(좌표·메뉴·영업시간·링크)
 ```
 
 `index.html`은 `./assets/...` 상대 경로만 쓰기 때문에 이 폴더를 통째로 올리면 어디서든(GitHub Pages, 개인 서버, 파일 열기) 그대로 동작합니다.
 
 ### 다시 만들기
 
-`build.py`는 같은 상위 폴더의 `yuseong_map_data.json`(가게 20곳 검증 데이터)을 읽습니다.
+`build.py`는 `yuseong_map_data.json`(가게 20곳 검증 데이터)을 읽습니다.
 
 ```bash
 python3 build.py     # index.html 다시 생성 + 썸네일 재생성
